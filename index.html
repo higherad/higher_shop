@@ -332,7 +332,7 @@
     <details class="guide" id="g-slots">
       <summary>이용 방법</summary>
       <ol>
-        <li><b>접수</b><span><em>접수</em> 버튼 → 한 건씩 입력하거나 엑셀로 한 번에 등록<br><span class="g-red">시작일 당일·익일 · 일수 1~7일 · 일 목표 10개 이상 · 평일 17시 마감 · 주말 접수 불가</span></span></li>
+        <li><b>접수</b><span><em>접수</em> 버튼 → 한 건씩 입력하거나 엑셀로 한 번에 등록<br><span class="g-red">시작일 당일·익일 · 일수 1~7일 · 일 목표 10개 이상 · <span class="cutoff-txt">평일 17시 마감 · 주말 접수 불가</span></span></span></li>
         <li><b>진행</b><span>작업이 시작되면 상태가 진행중으로 바뀝니다<br>그 전에는 <em>수정</em>으로 키워드·URL 변경 가능</span></li>
         <li><b>순위</b><span>진행중 캠페인의 순위가 하루 6번 (4시간마다) 업데이트됩니다<br><em>순위 그래프</em>를 누르면 날짜별 순위 확인</span></li>
         <li><b>환불</b><span>진행 전: <em>환불</em>을 누르면 바로 취소, 전액 환불<br>진행중: 환불 요청 → 남은 일수만큼 환불</span></li>
@@ -395,7 +395,7 @@
     <details class="guide" id="g-d-slots">
       <summary>이용 방법</summary>
       <ol>
-        <li><b>접수</b><span><em>접수</em> 버튼 → 하부점 선택 후 입력하거나 엑셀로 등록<br><span class="g-red">시작일 당일·익일 · 일수 1~7일 · 일 목표 10개 이상 · 평일 17시 마감 · 주말 접수 불가</span></span></li>
+        <li><b>접수</b><span><em>접수</em> 버튼 → 하부점 선택 후 입력하거나 엑셀로 등록<br><span class="g-red">시작일 당일·익일 · 일수 1~7일 · 일 목표 10개 이상 · <span class="cutoff-txt">평일 17시 마감 · 주말 접수 불가</span></span></span></li>
         <li><b>순위</b><span>진행중 캠페인의 순위가 하루 6번 (4시간마다) 업데이트됩니다<br><em>순위 그래프</em>를 누르면 날짜별 순위 확인</span></li>
         <li><b>환불</b><span>진행 전: <em>환불</em>을 누르면 바로 취소, 전액 환불<br>진행중: 환불 요청 → 남은 일수만큼 환불</span></li>
         <li><b>상태</b><span>접수: 진행 전 · 진행중: 작업 중 · 종료: 기간 끝<br>환불 요청: 처리 대기 · 환불: 처리 완료</span></li>
@@ -479,7 +479,7 @@
       </ol>
     </details>
     <div class="tbl-wrap"><table>
-      <thead><tr><th>가입일</th><th>최종 접수일</th><th>업체명</th><th>단가(원)</th><th>아이디</th><th>캠페인 수</th><th>메모</th><th>상태</th><th>관리</th></tr></thead>
+      <thead><tr><th>가입일</th><th>최종 접수일</th><th>업체명</th><th>단가(원)</th><th>아이디</th><th>캠페인 수</th><th>상태</th><th>관리</th></tr></thead>
       <tbody id="du-rows"></tbody>
     </table></div>
     <div class="pagination" id="du-pg"></div>
@@ -494,7 +494,6 @@
     <label>아이디 <em>필수</em></label><input id="sub-id" maxlength="20" placeholder="영문+숫자 3~20자" autocomplete="off" style="padding:8px 10px;border:1px solid var(--border);border-radius:7px">
     <label id="sub-pw-l">비밀번호 <em>필수</em></label><input id="sub-pw" maxlength="64" autocomplete="new-password" style="padding:8px 10px;border:1px solid var(--border);border-radius:7px">
     <label>단가 <em>1개당 원, VAT 별도</em></label><input id="sub-price" type="number" style="padding:8px 10px;border:1px solid var(--border);border-radius:7px;text-align:center">
-    <label>메모</label><input id="sub-memo" maxlength="200" style="padding:8px 10px;border:1px solid var(--border);border-radius:7px">
   </div>
   <div class="fbtns"><button class="btn" data-close="m-sub">취소</button><button class="btn pri" id="sub-save">저장</button></div>
 </div></div>
@@ -514,7 +513,7 @@
 <!-- 접수(개별·엑셀) -->
 <div class="ov" id="m-order"><div class="box" style="width:1000px">
   <h3>접수</h3>
-  <div class="sub" style="color:var(--danger)">시작일 당일·익일 · 일수 1~7일 · 일 목표 10개 이상 · 평일 17시 마감 · 주말 접수 불가</div>
+  <div class="sub" style="color:var(--danger)">시작일 당일·익일 · 일수 1~7일 · 일 목표 10개 이상 · <span class="cutoff-txt">평일 17시 마감 · 주말 접수 불가</span></div>
   <select id="or-user" style="display:none;width:280px;margin-bottom:12px;padding:8px 10px;border:1px solid var(--border);border-radius:7px"></select>
   <div class="chips" id="or-tabs"><span class="chip" data-t="one">개별 접수</span><span class="chip on" data-t="xlsx">엑셀 접수</span></div>
   <div id="or-one">
@@ -582,11 +581,25 @@ const kstNow = () => new Date(Date.now() + 9 * 3600e3);
 const today = () => kstNow().toISOString().slice(0, 10);
 const addDays = (s, n) => { const d = new Date(s + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 const daysBetween = (a, b) => Math.round((new Date(b + 'T00:00:00Z') - new Date(a + 'T00:00:00Z')) / 864e5);
-// 접수 마감 = 평일 17시~자정 + 주말(토·일) 종일 발급 불가(서버 closed_now와 같음) — 금 17시 이후는 월요일 0시부터
-const weekendNow = () => [0, 6].includes(kstNow().getUTCDay());
-const closedNow = () => weekendNow() || kstNow().getUTCHours() >= CUTOFF_HOUR;
-const closedMsg = () => { const reopen = [5, 6, 0].includes(kstNow().getUTCDay()) ? '월요일' : '내일';
-  return `${weekendNow() ? '주말(토·일)에는 접수할 수 없습니다.' : `오늘 접수는 ${CUTOFF_HOUR}시에 마감되었습니다.`} ${reopen} 0시부터 접수할 수 있습니다.`; };
+// 접수 마감 = 마감 시각~자정 + 접수 불가 요일·휴무일 종일(서버 closed_now와 같음) — 어드민 '접수 설정'(shop/order_cfg), 없으면 17시·토일
+// off = 접수 불가 요일(0=일…6=토) 숫자를 이은 문자열('06')
+let ORDER_CFG = {};
+const ocfg = () => ({ cutoff: ORDER_CFG.cutoff ?? CUTOFF_HOUR, off: String(ORDER_CFG.off ?? '06'), holidays: ORDER_CFG.holidays || [] });
+const WEEK = '일월화수목금토';
+const closedDay = ymd => { const c = ocfg(); return c.off.includes(new Date(ymd + 'T00:00:00Z').getUTCDay()) || c.holidays.includes(ymd); };
+const closedNow = () => closedDay(today()) || kstNow().getUTCHours() >= ocfg().cutoff;
+const closedMsg = () => {
+  const nxt = Array.from({ length: 60 }, (_, i) => addDays(today(), i + 1)).find(d => !closedDay(d));
+  const head = closedDay(today()) ? '오늘은 접수하지 않는 날입니다.' : `오늘 접수는 ${ocfg().cutoff}시에 마감되었습니다.`;
+  return nxt ? `${head} ${+nxt.slice(5, 7)}월 ${+nxt.slice(8)}일(${WEEK[new Date(nxt + 'T00:00:00Z').getUTCDay()]}) 0시부터 접수할 수 있습니다.` : head;
+};
+// 안내 문구(이용 방법·접수 팝업) — 예: '평일 17시 마감 · 토·일 접수 불가 · 휴무 12/25'
+const cutoffText = () => {
+  const c = ocfg(), offs = [...c.off].map(Number).sort((a, b) => ((a + 6) % 7) - ((b + 6) % 7)), wk = offs.length === 2 && offs.includes(0) && offs.includes(6);
+  const hol = c.holidays.filter(d => d >= today()).slice(0, 5).map(d => `${+d.slice(5, 7)}/${+d.slice(8)}`);
+  return [c.cutoff < 24 && `${wk ? '평일 ' : ''}${c.cutoff}시 마감`, offs.length && (wk ? '주말 접수 불가' : `${offs.map(i => WEEK[i]).join('·')} 접수 불가`), hol.length && `휴무 ${hol.join('·')}`].filter(Boolean).join(' · ') || '마감 없음';
+};
+const drawCutoff = () => document.querySelectorAll('.cutoff-txt').forEach(el => { el.textContent = cutoffText(); });
 // 일수 1~7·일 목표 최소 10 — 발급 건 price = 단가 × 일수 × 일 목표(슬롯 1개 금액). days 없는 옛 건 = 7일·100개
 const termOpts = (v = TERM_DAYS) => Array.from({ length: TERM_DAYS }, (_, i) => `<option value="${i + 1}"${i + 1 === v ? ' selected' : ''}>${i + 1}</option>`).join('');
 const goalOf = is => is.qty * (is.days || TERM_DAYS) * (is.daily || 100);
@@ -684,7 +697,9 @@ function parseMid(v) {
 }
 // 상태 = 접수(정보 입력, 수정 가능) / 진행중(직원이 작업 시작 = runAt, 수정 불가·환불만) / 환불 요청 / 환불(직원 중단 처리 완료) / 종료
 const STATE = { wait: ['접수', 'b-wait'], run: ['진행중', 'b-run'], refund: ['환불 요청', 'b-end'], stop: ['환불', 'b-done'], end: ['종료', 'b-empty'] };
-const slotState = sl => sl.stoppedAt ? 'stop' : sl.end < today() ? 'end' : sl.refundAt ? 'refund' : sl.runAt ? 'run' : 'wait';
+// 등록 시작(sentAt = 어드민이 비즈핏 등록 엑셀을 내려받음)도 진행중으로 보임 — 이후 수정·바로 삭제 불가, 환불은 요청(서버 started와 같음)
+const started = sl => !!(sl.runAt || sl.sentAt);
+const slotState = sl => sl.stoppedAt ? 'stop' : sl.end < today() ? 'end' : sl.refundAt ? 'refund' : started(sl) ? 'run' : 'wait';
 const canEdit = sl => slotState(sl) === 'wait';
 const closedState = st => st === 'end' || st === 'stop';
 // 남은 일 = 시작 전이면 시작일부터, 진행중이면 오늘부터 종료일까지(종료일 포함)
@@ -697,7 +712,7 @@ const slotMatch = (x, f) => { const st = slotState(x);
   return !f || (f === 'd1' || f === 'd3' ? (st === 'wait' || st === 'run') && leftOf(x) <= (f === 'd1' ? 1 : 3) : st === f); };
 // 환불 요청 = 직원이 작업을 시작한 슬롯 + 종료일 전날까지(서버 can_refund와 같음)
 // 환불 = 진행 전(runAt 없음, 기간 안) → 바로 삭제·전액 / 진행중 → 환불 요청(종료일 전날까지) — 서버 can_drop·can_refund와 같음
-const canRefund = sl => !sl.refundAt && !sl.stoppedAt && (sl.runAt ? sl.end > today() : sl.end >= today());
+const canRefund = sl => !sl.refundAt && !sl.stoppedAt && (started(sl) ? sl.end > today() : sl.end >= today());
 // 정산 금액 = 발급 금액 - 중단 슬롯 환불액
 // 환불 = 중단 슬롯 환불(refund) + 하이어가 넣은 추가 환불(adj·autoAdj — 하이어 청구 쪽이라 하부점 건 = 하부점→총판 정산엔 안 뺌)
 const refundOf = is => (is.refund || 0) + (is.dist ? 0 : (is.adj || 0) + (is.autoAdj || 0));
@@ -734,7 +749,7 @@ async function busy(btn, fn) {
 
 let ME = null, USER = {}, ISSUES = [], SLOTS = [], filter = '', editing = [], unsubs = [];
 // 총판 전용: 하부점 목록과 하부점별 발급·슬롯
-let SUBS = [], SUB_ISSUES = {}, SUB_SLOTS = {}, distUnsub = null, subEditId = null;
+let SUBS = [], SUB_ISSUES = {}, SUB_SLOTS = {}, DIST_BILLS = {}, distUnsub = null, subEditId = null;
 
 /* ── 로그인 ── */
 $('lg-id').value = localStorage.getItem('shop_saved_id') || '';
@@ -756,7 +771,7 @@ onAuthStateChanged(auth, user => {
   if (impPending && (impUid ? user?.uid !== impUid : !user?.uid.startsWith('shop_'))) return;  // 자동 로그인 중엔 예전 로그인·빈 상태를 그리지 않음
   impPending = null;
   unsubs.forEach(u => u()); unsubs = [];
-  if (distUnsub) { distUnsub(); distUnsub = null; SUBS = []; SUB_ISSUES = {}; SUB_SLOTS = {}; }
+  if (distUnsub) { distUnsub(); distUnsub = null; SUBS = []; SUB_ISSUES = {}; SUB_SLOTS = {}; DIST_BILLS = {}; }
   ME = user && user.uid.startsWith('shop_') ? user.uid.slice(5) : null;
   document.body.classList.toggle('in', !!ME);
   document.documentElement.classList.remove('boot');
@@ -772,12 +787,13 @@ onAuthStateChanged(auth, user => {
     const isDist = USER.role === 'dist';
     $('dist-nav').style.display = $('own-label').style.display = isDist ? '' : 'none';
     if (isDist && !distUnsub) distUnsub = watchSubs(fail);
-    if (!isDist && distUnsub) { distUnsub(); distUnsub = null; SUBS = []; SUB_ISSUES = {}; SUB_SLOTS = {}; }
+    if (!isDist && distUnsub) { distUnsub(); distUnsub = null; SUBS = []; SUB_ISSUES = {}; SUB_SLOTS = {}; DIST_BILLS = {}; }
   }, fail));
   unsubs.push(onValue(ref(db, `shop/issues/${ME}`), s => { ISSUES = Object.values(s.val() || {}); render(); }, fail));
   unsubs.push(onValue(ref(db, `shop/slots/${ME}`), s => { SLOTS = Object.values(s.val() || {}); render(); }, fail));
   RANKS = {};
   unsubs.push(onValue(ref(db, `shop/ranks/${ME}`), s => { RANKS[ME] = s.val() || {}; render(); }, fail));
+  unsubs.push(onValue(ref(db, 'shop/order_cfg'), s => { ORDER_CFG = s.val() || {}; drawCutoff(); }, e => console.error(e)));  // 못 읽어도 기본값(서버가 다시 판단)
 });
 
 /* ── 내 슬롯 관리 ── */
@@ -850,7 +866,7 @@ $('slot-rows').onclick = e => {
 /* 환불 요청 */
 function requestRefund(list, btn) {
   if (!list.length) return alert('환불할 수 있는 캠페인이 없습니다.');
-  const pre = list.filter(x => !x.runAt).length;
+  const pre = list.filter(x => !started(x)).length;
   if (!confirm(pre ? `캠페인 ${list.length}개를 환불합니다.\n진행 전 캠페인은 바로 취소되고 전액 환불됩니다. 되돌릴 수 없습니다.`
     : `캠페인 ${list.length}개를 환불 요청합니다. 처리되면 남은 일수만큼 환불됩니다. 요청은 취소할 수 없습니다.`)) return;
   busy(btn, async () => {
@@ -1100,19 +1116,21 @@ $('pw-go').onclick = () => busy($('pw-go'), async () => {
 /* ── 총판 ── */
 // 하부점 발급분 = 총판이 하이어에 낼 돈(총판 단가·distPaidAt) — 내 정산 내역에 합침
 const subName = id => (SUBS.find(u => u.id === id) || {}).company || id;
-const subIssues = () => Object.entries(SUB_ISSUES).flatMap(([u, l]) => l.map(is => ({ ...is, userId: u })));
+// 총판 쪽 금액(distUnit·distPrice·distRefund·distPaid*)은 shop/dist_bills/{하부점}/i{no} — 하부점은 못 읽는 경로라 따로 받아 합침
+const subIssues = () => Object.entries(SUB_ISSUES).flatMap(([u, l]) => l.map(is => ({ ...is, ...DIST_BILLS[u]?.[`i${is.no}`], userId: u })));
 const subSlots = () => Object.entries(SUB_SLOTS).flatMap(([u, l]) => l.map(x => ({ ...x, userId: u })));
 function watchSubs(fail) {
   const per = {};
   const stopAll = onValue(query(ref(db, 'shop/users'), orderByChild('parent'), equalTo(ME)), s => {
     SUBS = Object.entries(s.val() || {}).map(([id, u]) => ({ id, ...u })).sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
     const ids = new Set(SUBS.map(u => u.id));
-    for (const id of Object.keys(per)) if (!ids.has(id)) { per[id](); delete per[id]; delete SUB_ISSUES[id]; delete SUB_SLOTS[id]; }
+    for (const id of Object.keys(per)) if (!ids.has(id)) { per[id](); delete per[id]; delete SUB_ISSUES[id]; delete SUB_SLOTS[id]; delete DIST_BILLS[id]; }
     for (const id of ids) if (!per[id]) {
       const a = onValue(ref(db, `shop/issues/${id}`), x => { SUB_ISSUES[id] = Object.values(x.val() || {}); renderDist(); render(); }, fail);
       const b = onValue(ref(db, `shop/slots/${id}`), x => { SUB_SLOTS[id] = Object.values(x.val() || {}); renderDist(); }, fail);
       const c = onValue(ref(db, `shop/ranks/${id}`), x => { RANKS[id] = x.val() || {}; renderDSlots(); }, fail);
-      per[id] = () => { a(); b(); c(); };
+      const d = onValue(ref(db, `shop/dist_bills/${id}`), x => { DIST_BILLS[id] = x.val() || {}; renderDist(); render(); }, fail);
+      per[id] = () => { a(); b(); c(); d(); };
     }
     renderDist();
   }, fail);
@@ -1223,18 +1241,17 @@ function renderDUsers() {
     const own = slots.filter(x => x.userId === u.id && !closedState(slotState(x))).length;
     const last = iss.filter(x => x.userId === u.id).reduce((a, x) => x.at > a ? x.at : a, '');
     return `<tr><td>${esc(u.createdAt)}</td><td>${last ? last.slice(0, 10) : '-'}</td><td><b data-supop="${esc(u.id)}" style="cursor:pointer;text-decoration:underline" title="정산 요약">${esc(u.company)}</b></td><td>${won(u.price)}</td><td>${esc(u.id)}</td><td>${own}</td>
-      <td>${esc(u.memo)}</td>
       <td><span class="badge ${u.blocked ? 'b-end' : 'b-run'}">${u.blocked ? '차단' : '사용'}</span></td>
       <td><button class="btn sm" data-sedit="${esc(u.id)}">수정</button> <button class="btn sm" data-sblock="${esc(u.id)}" style="color:${u.blocked ? '#059669' : 'var(--danger)'}">${u.blocked ? '해제' : '차단'}</button></td></tr>`;
-  }).join('') || '<tr><td colspan="9" style="height:120px;color:var(--muted)">하부점이 없습니다. 오른쪽 위 \'하부점 추가\'로 만드세요.</td></tr>';
+  }).join('') || '<tr><td colspan="8" style="height:120px;color:var(--muted)">하부점이 없습니다. 오른쪽 위 \'하부점 추가\'로 만드세요.</td></tr>';
 }
 function openSub(id) {
   subEditId = id || null;
-  const u = SUBS.find(x => x.id === id) || { company: '', id: '', price: '', memo: '' };
+  const u = SUBS.find(x => x.id === id) || { company: '', id: '', price: '' };
   $('sub-title').textContent = id ? '하부점 정보 수정' : '하부점 추가';
   $('sub-pw-l').innerHTML = id ? '비밀번호 <em style="color:var(--muted)">바꿀 때만</em>' : '비밀번호 <em>필수</em>';
   $('sub-company').value = u.company; $('sub-id').value = u.id; $('sub-id').disabled = !!id;
-  $('sub-pw').value = ''; $('sub-price').value = u.price; $('sub-memo').value = u.memo || '';
+  $('sub-pw').value = ''; $('sub-price').value = u.price;
   $('m-sub').classList.add('show');
 }
 $('du-add').onclick = () => openSub(null);
@@ -1270,7 +1287,7 @@ $('du-rows').onclick = e => {
 };
 $('sub-save').onclick = () => busy($('sub-save'), async () => {
   const d = { isNew: !subEditId, id: $('sub-id').value.trim(), company: $('sub-company').value.trim(), pw: $('sub-pw').value,
-    price: parseInt($('sub-price').value), memo: $('sub-memo').value.trim() };
+    price: parseInt($('sub-price').value) };
   if (!d.company || !d.id || !(d.price > 0) || (!subEditId && !d.pw)) throw new Error('필수 항목을 입력해 주세요.');
   await api('/shop-user', d);
   $('m-sub').classList.remove('show');
