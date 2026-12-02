@@ -986,7 +986,7 @@ $('or-add').onclick = () => { const l = orderRows().at(-1) || {}; orAddRow({ off
 $('or-rows').oninput = orSync; $('or-rows').onchange = orSync;
 $('or-rows').onclick = e => { if (e.target.closest('.or-del')) { e.target.closest('tr').remove(); orSync(); } };
 // 엑셀 양식 — 헤더 글자로 열을 찾으므로 순서는 바뀌어도 됨(접수관리 엑셀 접수와 같은 방식)
-$('or-tmpl').onclick = () => { location.href = '바구니_접수양식.xlsx'; };  // 양식 = higher_shop/바구니_접수양식.xlsx(쇼핑 접수 가이드 그대로, 당일 진행 여부 드롭다운)
+$('or-tmpl').onclick = () => { location.href = '바구니_접수양식.xlsx'; };  // 양식 = higher_shop/바구니_접수양식.xlsx(수량 — 일수·일목표 열 없음, 당일 진행 여부 드롭다운). 어드민은 바구니_접수양식_어드민.xlsx
 $('or-pick').onclick = () => $('or-file').click();
 $('or-file').onchange = async e => {
   const file = e.target.files[0]; e.target.value = '';
