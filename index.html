@@ -1128,7 +1128,8 @@ function historyHtml(issues, slots, withSub, key, rerender) {
     if (is.revokedAt) ev.push([is.revokedAt, `<span class="badge ${is.qty0 ? 'b-done' : 'b-end'}">${is.qty0 ? '환불' : cancel}</span>`, ...who(is), tg, `캠페인 ${is.qty0 || is.qty}건 ${is.qty0 ? '삭제(전액)' : cancel} / ${span}`]);
     if (is.paidAt) ev.push([is.paidAt, '<span class="badge b-run">입금 확인</span>', ...who(is), tg, `${won(Math.round(billOf(is) * VAT))}원`]);
   });
-  slots.filter(x => x.setAt).forEach(x => ev.push([x.setAt, '<span class="badge b-empty">정보 수정</span>', ...who(x), noLabel([seqNo(x)]), x.mid ? `키워드 '${esc(x.kw)}' · MID ${esc(x.mid)}` : '정보 비움']));
+  // 정보 수정 = 접수 뒤 수정한 것만(접수 때도 setAt이 접수 시각으로 찍힘 — 같으면 접수 줄과 겹치니 뺌)
+  slots.filter(x => x.setAt && x.setAt !== atOf(x)).forEach(x => ev.push([x.setAt, '<span class="badge b-empty">정보 수정</span>', ...who(x), noLabel([seqNo(x)]), x.mid ? `키워드 '${esc(x.kw)}' · MID ${esc(x.mid)}` : '정보 비움']));
   slots.filter(x => x.refundAt).forEach(x => ev.push([x.refundAt, '<span class="badge b-end">환불 요청</span>', ...who(x), noLabel([seqNo(x)]), `키워드 '${esc(x.kw)}'`]));
   slots.filter(x => x.stoppedAt).forEach(x => ev.push([x.stoppedAt, '<span class="badge b-done">환불</span>', ...who(x), noLabel([seqNo(x)]), `남은 ${x.refundDays}일 환불 ${won(x.refundAmt)}원 (VAT 별도)`]));
   // 시각이 분 단위라 같은 분이면 나중에 넣은(= 나중에 일어난: 접수→환불→입금) 이벤트가 위로
