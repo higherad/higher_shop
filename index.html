@@ -304,10 +304,10 @@
   <div class="nav" data-p="history"><i data-lucide="history"></i> 변경 이력</div>
   <div id="dist-nav" style="display:none">
     <div class="nav-label">총판 관리</div>
-    <div class="nav" data-p="d-slots"><i data-lucide="layout-list"></i> 하부점 접수 현황</div>
-    <div class="nav" data-p="d-settle"><i data-lucide="wallet"></i> 하부점 정산 내역 <span id="nav-d-unpaid" class="badge b-ext" style="margin-left:auto;display:none"></span></div>
-    <div class="nav" data-p="d-history"><i data-lucide="history"></i> 하부점 변경 이력</div>
-    <div class="nav" data-p="d-users"><i data-lucide="users-round"></i> 하부점 관리</div>
+    <div class="nav" data-p="d-slots"><i data-lucide="layout-list"></i> 광고주 접수 현황</div>
+    <div class="nav" data-p="d-settle"><i data-lucide="wallet"></i> 광고주 정산 내역 <span id="nav-d-unpaid" class="badge b-ext" style="margin-left:auto;display:none"></span></div>
+    <div class="nav" data-p="d-history"><i data-lucide="history"></i> 광고주 변경 이력</div>
+    <div class="nav" data-p="d-users"><i data-lucide="users-round"></i> 광고주 관리</div>
     <div class="nav-label">통합 관리</div>
     <div class="nav" data-p="int-settle"><i data-lucide="layers"></i> 통합 정산 내역 <span id="nav-int-unpaid" class="badge b-ext" style="margin-left:auto;display:none"></span></div>
   </div>
@@ -332,7 +332,7 @@
     <details class="guide" id="g-slots">
       <summary>이용 방법</summary>
       <ol>
-        <li><b>접수</b><span><em>접수</em> 버튼 → 한 건씩 입력하거나 엑셀로 한 번에 등록<br><span class="g-red">시작일 당일·익일 · 일수 1~7일 · 일 목표 10개 이상 · <span class="cutoff-txt">평일 17시 마감 · 주말 접수 불가</span></span></span></li>
+        <li><b>접수</b><span><em>접수</em> 버튼 → 한 건씩 입력하거나 엑셀로 한 번에 등록<br><span class="g-red"><span class="term-txt">시작일 당일·익일 · 일수 1~7일 · 일 목표 10개 이상 · </span><span class="cutoff-txt">평일 17시 마감 · 주말 접수 불가</span></span></span></li>
         <li><b>진행</b><span>작업이 시작되면 상태가 진행중으로 바뀝니다<br>그 전에는 <em>수정</em>으로 키워드·URL 변경 가능</span></li>
         <li><b>순위</b><span>진행중 캠페인의 순위가 하루 6번 (4시간마다) 업데이트됩니다<br><em>순위 그래프</em>를 누르면 날짜별 순위 확인</span></li>
         <li><b>환불</b><span>진행 전: <em>환불</em>을 누르면 바로 취소, 전액 환불<br>진행중: 환불 요청 → 남은 일수만큼 환불</span></li>
@@ -388,70 +388,70 @@
     <div class="pagination" id="hist-pg"></div>
   </section>
 
-  <!-- 총판: 하부점 접수 현황 -->
+  <!-- 총판: 광고주 접수 현황 -->
   <section class="page" id="p-d-slots">
-    <div class="head"><div><h2>하부점 접수 현황</h2><p>하부점 캠페인을 대신 접수하고 진행 상황을 확인합니다.</p></div>
+    <div class="head"><div><h2>광고주 접수 현황</h2><p>광고주 캠페인을 대신 접수하고 진행 상황을 확인합니다.</p></div>
       <div style="display:flex;gap:8px"><button class="btn pri" id="d-order-open"><i data-lucide="clipboard-plus"></i>접수</button><button class="btn app-theme" type="button" title="블랙/화이트 전환" aria-label="블랙/화이트 전환"></button></div></div>
     <details class="guide" id="g-d-slots">
       <summary>이용 방법</summary>
       <ol>
-        <li><b>접수</b><span><em>접수</em> 버튼 → 하부점 선택 후 입력하거나 엑셀로 등록<br><span class="g-red">시작일 당일·익일 · 일수 1~7일 · 일 목표 10개 이상 · <span class="cutoff-txt">평일 17시 마감 · 주말 접수 불가</span></span></span></li>
+        <li><b>접수</b><span><em>접수</em> 버튼 → 광고주 선택 후 입력하거나 엑셀로 등록<br><span class="g-red">시작일 당일·익일 · 일수 1~7일 · 일 목표 10개 이상 · <span class="cutoff-txt">평일 17시 마감 · 주말 접수 불가</span></span></span></li>
         <li><b>순위</b><span>진행중 캠페인의 순위가 하루 6번 (4시간마다) 업데이트됩니다<br><em>순위 그래프</em>를 누르면 날짜별 순위 확인</span></li>
         <li><b>환불</b><span>진행 전: <em>환불</em>을 누르면 바로 취소, 전액 환불<br>진행중: 환불 요청 → 남은 일수만큼 환불</span></li>
         <li><b>상태</b><span>접수: 진행 전 · 진행중: 작업 중 · 종료: 기간 끝<br>환불 요청: 처리 대기 · 환불: 처리 완료</span></li>
-        <li><b>수정</b><span>키워드·URL 수정은<br>하부점 계정에서 합니다</span></li>
+        <li><b>수정</b><span>키워드·URL 수정은<br>광고주 계정에서 합니다</span></li>
       </ol>
     </details>
     <div class="bar">
-      <span style="color:var(--text2)">하부점</span><select id="ds-user"></select>
+      <span style="color:var(--text2)">광고주</span><select id="ds-user"></select>
       <input class="grow" id="ds-q" type="text" placeholder="키워드, MID 검색">
       <label><input type="checkbox" id="ds-noend" checked>종료 제외</label>
     </div>
     <div class="tbl-wrap"><table>
-      <thead><tr><th>번호</th><th>접수일</th><th>하부점</th><th>순위 키워드</th><th>MID</th><th>상품 URL</th><th>원부 URL</th><th>일 수</th><th>시작일</th><th>종료일</th><th>일 목표</th><th>전일 순위</th><th>현재 순위</th><th>순위 변동</th><th>순위 그래프</th><th>상태</th><th>관리</th></tr></thead>
+      <thead><tr><th>번호</th><th>접수일</th><th>광고주</th><th>순위 키워드</th><th>MID</th><th>상품 URL</th><th>원부 URL</th><th>일 수</th><th>시작일</th><th>종료일</th><th>일 목표</th><th>전일 순위</th><th>현재 순위</th><th>순위 변동</th><th>순위 그래프</th><th>상태</th><th>관리</th></tr></thead>
       <tbody id="ds-rows"></tbody>
     </table></div>
     <div class="pagination" id="ds-pg"></div>
   </section>
 
-  <!-- 총판: 하부점 정산 -->
+  <!-- 총판: 광고주 정산 -->
   <section class="page" id="p-d-settle">
-    <div class="head"><div><h2>하부점 정산 내역</h2><p>하부점에게 받을 금액과 입금 상태입니다.</p></div><div style="display:flex;gap:8px"><button class="btn app-theme" type="button" title="블랙/화이트 전환" aria-label="블랙/화이트 전환"></button></div></div>
+    <div class="head"><div><h2>광고주 정산 내역</h2><p>광고주에게 받을 금액과 입금 상태입니다.</p></div><div style="display:flex;gap:8px"><button class="btn app-theme" type="button" title="블랙/화이트 전환" aria-label="블랙/화이트 전환"></button></div></div>
         <details class="guide" id="g-d-settle">
       <summary>이용 방법</summary>
       <ol>
-        <li><b>받을 금액</b><span>하부점 캠페인 금액이 하부점 단가로 계산됩니다<br>환불된 금액은 빠집니다</span></li>
+        <li><b>받을 금액</b><span>광고주 캠페인 금액이 광고주 단가로 계산됩니다<br>환불된 금액은 빠집니다</span></li>
         <li><b>입금 확인</b><span>입금을 받으면 해당 줄을 체크하고<br><em>입금 확인</em>을 눌러 주세요</span></li>
       </ol>
     </details>
     <div class="summary" id="dt-cards"></div>
     <div class="bar">
-      <span style="color:var(--text2)">하부점</span><select id="dt-user"></select>
+      <span style="color:var(--text2)">광고주</span><select id="dt-user"></select>
       <span style="color:var(--text2)">상태</span><select id="dt-st"><option value="">정산 전체</option><option value="paid">정산완료</option><option value="unpaid">미정산</option></select>
       <span style="margin-left:auto;display:inline-flex;gap:6px;align-items:center"><span id="dt-n" style="color:var(--text2)"></span>
         <button class="btn pri" id="dt-pay">입금 확인</button><button class="btn" id="dt-unpay">입금 취소</button></span>
     </div>
     <div class="tbl-wrap"><table>
-      <thead><tr><th><input type="checkbox" id="dt-all"></th><th>접수일시</th><th>하부점</th><th>단가(원)</th><th>캠페인 수</th><th>전체 목표 합산</th><th>정산 금액(VAT 별도)</th><th>입금액(VAT 포함)</th><th>환불 금액</th><th>정산상태</th><th>액션</th></tr></thead>
+      <thead><tr><th><input type="checkbox" id="dt-all"></th><th>접수일시</th><th>광고주</th><th>단가(원)</th><th>캠페인 수</th><th>전체 목표 합산</th><th>정산 금액(VAT 별도)</th><th>입금액(VAT 포함)</th><th>환불 금액</th><th>정산상태</th><th>액션</th></tr></thead>
       <tbody id="dt-rows"></tbody>
     </table></div>
     <div class="pagination" id="dt-pg"></div>
   </section>
 
-  <!-- 총판: 하부점 변경 이력 -->
+  <!-- 총판: 광고주 변경 이력 -->
   <section class="page" id="p-d-history">
-    <div class="head"><div><h2>하부점 변경 이력</h2><p>하부점 캠페인 접수·환불·수정·입금 기록입니다.</p></div><div style="display:flex;gap:8px"><button class="btn app-theme" type="button" title="블랙/화이트 전환" aria-label="블랙/화이트 전환"></button></div></div>
-    <div class="bar"><span style="color:var(--text2)">하부점</span><select id="dh-user"></select></div>
+    <div class="head"><div><h2>광고주 변경 이력</h2><p>광고주 캠페인 접수·환불·수정·입금 기록입니다.</p></div><div style="display:flex;gap:8px"><button class="btn app-theme" type="button" title="블랙/화이트 전환" aria-label="블랙/화이트 전환"></button></div></div>
+    <div class="bar"><span style="color:var(--text2)">광고주</span><select id="dh-user"></select></div>
     <div class="tbl-wrap"><table>
-      <thead><tr><th>일시</th><th>구분</th><th>하부점</th><th>접수번호</th><th>내용</th></tr></thead>
+      <thead><tr><th>일시</th><th>구분</th><th>광고주</th><th>접수번호</th><th>내용</th></tr></thead>
       <tbody id="dh-rows"></tbody>
     </table></div>
     <div class="pagination" id="dh-pg"></div>
   </section>
 
-  <!-- 총판: 통합 정산 내역 — 직접 접수 + 하부점 접수를 하이어에 낼 금액(총판 단가)으로 한 표에 -->
+  <!-- 총판: 통합 정산 내역 — 직접 접수 + 광고주 접수를 하이어에 낼 금액(총판 단가)으로 한 표에 -->
   <section class="page" id="p-int-settle">
-    <div class="head"><div><h2>통합 정산 내역</h2><p>직접 접수한 캠페인과 하부점 캠페인을 합쳐, 본사에 낼 금액(총판 단가 기준)을 보여 줍니다.</p></div>
+    <div class="head"><div><h2>통합 정산 내역</h2><p>직접 접수한 캠페인과 광고주 캠페인을 합쳐, 본사에 낼 금액(총판 단가 기준)을 보여 줍니다.</p></div>
       <div style="display:flex;gap:8px"><button class="btn" id="int-xlsx"><i data-lucide="download"></i>엑셀 다운로드</button><button class="btn app-theme" type="button" title="블랙/화이트 전환" aria-label="블랙/화이트 전환"></button></div></div>
     <div class="summary" id="int-cards"></div>
     <div class="bar">
@@ -466,14 +466,14 @@
     <div class="pagination" id="int-pg"></div>
   </section>
 
-  <!-- 총판: 하부점 관리 -->
+  <!-- 총판: 광고주 관리 -->
   <section class="page" id="p-d-users">
-    <div class="head"><div><h2>하부점 관리</h2><p>하부점 계정을 만들고 단가를 정합니다.</p></div><div style="display:flex;gap:8px"><button class="btn pri" id="du-add"><i data-lucide="user-plus"></i>하부점 추가</button><button class="btn app-theme" type="button" title="블랙/화이트 전환" aria-label="블랙/화이트 전환"></button></div></div>
+    <div class="head"><div><h2>광고주 관리</h2><p>광고주 계정을 만들고 단가를 정합니다.</p></div><div style="display:flex;gap:8px"><button class="btn pri" id="du-add"><i data-lucide="user-plus"></i>광고주 추가</button><button class="btn app-theme" type="button" title="블랙/화이트 전환" aria-label="블랙/화이트 전환"></button></div></div>
     <details class="guide" id="g-d-users">
       <summary>이용 방법</summary>
       <ol>
-        <li><b>계정 만들기</b><span><em>하부점 추가</em> 버튼 →<br>업체명·아이디·비밀번호·단가 입력</span></li>
-        <li><b>접수</b><span>하부점이 직접 로그인해 접수하거나<br><em>하부점 접수 현황</em>에서 대신 접수</span></li>
+        <li><b>계정 만들기</b><span><em>광고주 추가</em> 버튼 →<br>업체명·아이디·비밀번호·단가 입력</span></li>
+        <li><b>접수</b><span>광고주가 직접 로그인해 접수하거나<br><em>광고주 접수 현황</em>에서 대신 접수</span></li>
         <li><b>정산 요약</b><span>업체명을 누르면<br>누적 정산·미입금·월별 현황</span></li>
         <li><b>단가·차단</b><span>단가는 <em>수정</em>에서 변경 (이후 접수부터 적용)<br>거래를 멈출 땐 <em>차단</em></span></li>
       </ol>
@@ -486,9 +486,9 @@
   </section>
 </main>
 
-<!-- 하부점 추가/수정 -->
+<!-- 광고주 추가/수정 -->
 <div class="ov" id="m-sub"><div class="box" style="width:440px">
-  <h3 id="sub-title">하부점 추가</h3>
+  <h3 id="sub-title">광고주 추가</h3>
   <div class="fgrid" style="margin-top:16px">
     <label>업체명 <em>필수</em></label><input id="sub-company" maxlength="30" style="padding:8px 10px;border:1px solid var(--border);border-radius:7px">
     <label>아이디 <em>필수</em></label><input id="sub-id" maxlength="20" placeholder="영문+숫자 3~20자" autocomplete="off" style="padding:8px 10px;border:1px solid var(--border);border-radius:7px">
@@ -513,7 +513,7 @@
 <!-- 접수(개별·엑셀) -->
 <div class="ov" id="m-order"><div class="box" style="width:1000px">
   <h3>접수</h3>
-  <div class="sub" style="color:var(--danger)">시작일 당일·익일 · 일수 1~7일 · 일 목표 10개 이상 · <span class="cutoff-txt">평일 17시 마감 · 주말 접수 불가</span></div>
+  <div class="sub" style="color:var(--danger)"><span class="term-txt" id="or-term">시작일 당일·익일 · 일수 1~7일 · 일 목표 10개 이상 · </span><span class="cutoff-txt">평일 17시 마감 · 주말 접수 불가</span></div>
   <select id="or-user" style="display:none;width:280px;margin-bottom:12px;padding:8px 10px;border:1px solid var(--border);border-radius:7px"></select>
   <div class="chips" id="or-tabs"><span class="chip" data-t="one">개별 접수</span><span class="chip on" data-t="xlsx">엑셀 접수</span></div>
   <div id="or-one">
@@ -572,6 +572,9 @@ if (impPending) {
 }
 
 const TERM_DAYS = 7, MAX_QTY = 500, CUTOFF_HOUR = 17, MIN_DAILY = 10, VAT = 1.1;
+// 광고주(총판 소속) 본인 접수 = 7일·일 100 고정(서버 shop_order도 강제) — 총판·일반 영업점·어드민은 일수 1~7·일 목표 10 이상 자유
+const ADV_DAILY = 100, isAdv = () => !!USER.parent;
+const termText = adv => adv ? `시작일 당일·익일 · ${TERM_DAYS}일 · 일 ${ADV_DAILY}개 고정 (총 ${TERM_DAYS * ADV_DAILY}개) · ` : '시작일 당일·익일 · 일수 1~7일 · 일 목표 10개 이상 · ';
 const $ = id => document.getElementById(id);
 document.querySelectorAll('details.guide').forEach(d => { d.open = localStorage.getItem('shop_' + d.id) === '1'; d.ontoggle = () => localStorage.setItem('shop_' + d.id, d.open ? '1' : '0'); });
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
@@ -714,7 +717,7 @@ const slotMatch = (x, f) => { const st = slotState(x);
 // 환불 = 진행 전(runAt 없음, 기간 안) → 바로 삭제·전액 / 진행중 → 환불 요청(종료일 전날까지) — 서버 can_drop·can_refund와 같음
 const canRefund = sl => !sl.refundAt && !sl.stoppedAt && (started(sl) ? sl.end > today() : sl.end >= today());
 // 정산 금액 = 발급 금액 - 중단 슬롯 환불액
-// 환불 = 중단 슬롯 환불(refund) + 하이어가 넣은 추가 환불(adj·autoAdj — 하이어 청구 쪽이라 하부점 건 = 하부점→총판 정산엔 안 뺌)
+// 환불 = 중단 슬롯 환불(refund) + 하이어가 넣은 추가 환불(adj·autoAdj — 하이어 청구 쪽이라 광고주 건 = 광고주→총판 정산엔 안 뺌)
 const refundOf = is => (is.refund || 0) + (is.dist ? 0 : (is.adj || 0) + (is.autoAdj || 0));
 const billOf = is => is.qty * is.price - refundOf(is);
 // 정산 줄 = 한 번에 들어온 엑셀 접수(같은 batch) 하나 — 개별 접수(batch 없음)는 발급 건 하나씩. 줄 = 발급 건 배열(정렬 순서 유지)
@@ -725,7 +728,7 @@ function byBatch(L) {
 }
 const gSum = (g, f) => g.reduce((a, is) => a + f(is), 0), gUniq = (g, f) => [...new Set(g.map(f))].join(' / ');
 const gPaid = g => g.every(is => is.paidAt), gState = g => gPaid(g) ? ['정산완료', 'b-run'] : ['미정산', 'b-ext'];
-// 정산 줄 칸(단가부터 정산상태까지) — 내 정산·통합 정산·하부점 정산 공용
+// 정산 줄 칸(단가부터 정산상태까지) — 내 정산·통합 정산·광고주 정산 공용
 const gCells = g => { const b = gSum(g, billOf), rf = gSum(g, refundOf), [l, c] = gState(g);
   return `<td>${gUniq(g, unitOf)}</td><td>${gSum(g, is => is.qty)}건</td><td>${gSum(g, goalOf).toLocaleString()}</td>
       <td style="font-weight:700;color:var(--ok)">${won(b)}원</td><td style="font-weight:700;color:var(--acc)">${won(Math.round(b * VAT))}원</td>
@@ -748,7 +751,7 @@ async function busy(btn, fn) {
 }
 
 let ME = null, USER = {}, ISSUES = [], SLOTS = [], filter = '', editing = [], unsubs = [];
-// 총판 전용: 하부점 목록과 하부점별 발급·슬롯
+// 총판 전용: 광고주 목록과 광고주별 발급·슬롯
 let SUBS = [], SUB_ISSUES = {}, SUB_SLOTS = {}, DIST_BILLS = {}, distUnsub = null, subEditId = null;
 
 /* ── 로그인 ── */
@@ -783,7 +786,8 @@ onAuthStateChanged(auth, user => {
     USER = s.val() || {};
     if (USER.blocked || USER.deleted) { alert('이용이 제한된 계정입니다. 관리자에게 문의해 주세요.'); signOut(auth); return; }
     $('me-id').textContent = ME;
-    $('me-role').textContent = `${USER.company || ''} · ${USER.role === 'dist' ? '총판' : '사용자'}`;
+    $('me-role').textContent = `${USER.company || ''} · ${USER.role === 'dist' ? '총판' : USER.parent ? '광고주' : '사용자'}`;
+    document.querySelectorAll('.term-txt').forEach(el => { el.textContent = termText(isAdv()); });
     const isDist = USER.role === 'dist';
     $('dist-nav').style.display = $('own-label').style.display = isDist ? '' : 'none';
     if (isDist && !distUnsub) distUnsub = watchSubs(fail);
@@ -803,7 +807,7 @@ const atOf = (x, uid = x.userId) => ((own(uid) ? ISSUES : SUB_ISSUES[uid] || [])
 // 순서 = 접수일 → 캠페인 번호(이관 건은 x.no와 접수일 순서가 달라서 x.no만으로 정렬 금지)
 const orderKey = (x, uid = x.userId) => `${atOf(x, uid)}|${String(x.no).padStart(9, '0')}`;
 const newestFirst = (a, b) => orderKey(b).localeCompare(orderKey(a));
-// 화면 번호 = 영업점마다 1번부터 접수 순서(x.no는 전체 캠페인 번호라 총 물량이 보여서 안 보여 줌) — 하부점 건은 그 하부점 안에서
+// 화면 번호 = 영업점마다 1번부터 접수 순서(x.no는 전체 캠페인 번호라 총 물량이 보여서 안 보여 줌) — 광고주 건은 그 광고주 안에서
 // ponytail: 행마다 목록을 세는 O(n²) — 영업점당 캠페인이 수천 개를 넘으면 번호표 캐시로
 // 표 번호 = 필터 결과 안 접수 순서(맨 위 = 걸린 건수), 아래 작은 '#접수번호'(seqNo) — rows는 최신순
 const posOf = (rows, x) => rows.length - rows.indexOf(x);
@@ -849,7 +853,7 @@ function render() {
 $('st-chips').onclick = e => { const f = e.target.dataset.f; if (f !== undefined) { filter = f; PAGE.slot = 1; render(); } };
 ['q', 'd-from', 'd-to'].forEach(id => $(id).oninput = () => { PAGE.slot = 1; render(); });
 // 행 버튼: 접수 전 = 수정, 진행중 = 환불(슬롯 하나씩)
-// 순위 그래프 칸 클릭 = 순위 추이 팝업(내 캠페인·하부점 표 공용)
+// 순위 그래프 칸 클릭 = 순위 추이 팝업(내 캠페인·광고주 표 공용)
 const openRank = e => {
   const td = e.target.closest('[data-rk]'); if (!td) return false;
   const [uid, no] = td.dataset.rk.split('|'), x = (uid === ME ? SLOTS : SUB_SLOTS[uid] || []).find(y => y.no === +no);
@@ -930,19 +934,21 @@ function orderErr(r) {
   if (!Number.isInteger(r.daily) || r.daily < MIN_DAILY) return `일 목표 최소 ${MIN_DAILY}개`;
   return '';
 }
-// 접수 대상 = 본인(orderSub null) 또는 총판이 고른 하부점(orderSub = 하부점 id, '' = 아직 선택 안 함) — 금액은 대상 계정 단가
+// 접수 대상 = 본인(orderSub null) 또는 총판이 고른 광고주(orderSub = 광고주 id, '' = 아직 선택 안 함) — 금액은 대상 계정 단가
 let orderSub = null;
 const orderUser = () => orderSub === null ? USER : SUBS.find(u => u.id === orderSub);
 const orderAmt = r => (orderUser()?.price || 0) * r.days * r.daily;
-const orderRows = () => orderTab === 'one' ? [...$('or-rows').children].map(tr => ({
+const advOrder = () => orderSub === null && isAdv();
+const orderRows = () => { const fix = advOrder() ? { days: TERM_DAYS, daily: ADV_DAILY } : {};
+  return orderTab === 'one' ? [...$('or-rows').children].map(tr => ({
   kw: tr.querySelector('.or-kw').value.trim(), url: tr.querySelector('.or-url').value.trim(), ourl: tr.querySelector('.or-ourl').value.trim(), off: +tr.querySelector('.or-when').value,
-  start: addDays(today(), +tr.querySelector('.or-when').value), days: +tr.querySelector('.or-days').value, daily: Number(tr.querySelector('.or-daily').value) })) : xRows;
+  start: addDays(today(), +tr.querySelector('.or-when').value), days: +tr.querySelector('.or-days')?.value, daily: Number(tr.querySelector('.or-daily')?.value), ...fix })) : xRows.map(r => ({ ...r, ...fix })); };
 function orAddRow(base = {}) {
   const tr = document.createElement('tr');
   tr.innerHTML = `<td class="or-n"></td><td><input class="or-kw" maxlength="50" placeholder="키워드"></td><td><input class="or-url" maxlength="500" placeholder="상품 URL"></td><td><input class="or-ourl" maxlength="500" placeholder="가격비교 상품만"></td>
-    <td><select class="or-when">${whenOpts(base.off)}</select></td><td><select class="or-days">${termOpts(base.days)}</select></td><td><input class="or-daily" type="number" style="text-align:center"></td>
+    <td><select class="or-when">${whenOpts(base.off)}</select></td>${advOrder() ? `<td>${TERM_DAYS}</td><td>${ADV_DAILY}</td>` : `<td><select class="or-days">${termOpts(base.days)}</select></td><td><input class="or-daily" type="number" style="text-align:center"></td>`}
     <td class="or-amt"></td><td><button class="btn sm or-del" title="줄 삭제">✕</button></td>`;
-  tr.querySelector('.or-daily').value = base.daily || MIN_DAILY;
+  if (tr.querySelector('.or-daily')) tr.querySelector('.or-daily').value = base.daily || MIN_DAILY;
   $('or-rows').append(tr);
 }
 // 줄별 슬롯 금액·합계 다시 그림 — 틀린 칸은 빨간 테두리, 한 줄이라도 틀리면 접수 버튼 막음
@@ -953,15 +959,15 @@ function orSync() {
     tr.querySelector('.or-n').textContent = i + 1;
     tr.querySelector('.or-url').classList.toggle('bad', !!r.url && !parseMid(r.url));
       tr.querySelector('.or-ourl').classList.toggle('bad', !!r.ourl && !parseOmid(r.ourl));
-    tr.querySelector('.or-daily').classList.toggle('bad', !Number.isInteger(r.daily) || r.daily < MIN_DAILY);
+    tr.querySelector('.or-daily')?.classList.toggle('bad', !Number.isInteger(r.daily) || r.daily < MIN_DAILY);
     tr.querySelector('.or-amt').textContent = errs[i] || !ok ? '-' : won(orderAmt(r)) + '원';
   });
   else $('or-xrows').innerHTML = rows.map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.kw) || '-'}</td><td style="text-align:left;max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r.url) || '-'}</td><td style="text-align:left;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r.ourl) || '-'}</td>
-      <td>${esc(r.raw) || '-'}</td><td>${esc(r.daysRaw) || '-'}</td><td>${esc(r.dailyRaw) || '-'}</td>
+      <td>${esc(r.raw) || '-'}</td><td>${advOrder() ? r.days : esc(r.daysRaw) || '-'}</td><td>${advOrder() ? r.daily : esc(r.dailyRaw) || '-'}</td>
       <td>${errs[i] || !ok ? '-' : won(orderAmt(r)) + '원'}</td><td>${errs[i] ? `<span class="badge b-end">${errs[i]}</span>` : '<span class="badge b-run">정상</span>'}</td></tr>`).join('')
     || '<tr><td colspan="9" style="height:100px;text-align:center;color:var(--muted)">양식 다운로드로 받은 파일에 작성한 뒤 엑셀 선택을 눌러 주세요.</td></tr>';
   const bad = errs.filter(Boolean).length, amt = rows.reduce((a, r, i) => a + (errs[i] ? 0 : orderAmt(r)), 0);
-  $('or-sum').innerHTML = rows.length && ok ? `${bad ? `<b style="color:var(--danger)">오류 ${bad}건</b> · ` : ''}${rows.length}건 합계 <b style="color:var(--text);font-size:15px">${orderSub === null ? `${won(Math.round(amt * VAT))}원</b> (VAT 포함)` : `${won(amt)}원</b> (하부점 금액, VAT 별도)`}` : '';
+  $('or-sum').innerHTML = rows.length && ok ? `${bad ? `<b style="color:var(--danger)">오류 ${bad}건</b> · ` : ''}${rows.length}건 합계 <b style="color:var(--text);font-size:15px">${orderSub === null ? `${won(Math.round(amt * VAT))}원</b> (VAT 포함)` : `${won(amt)}원</b> (광고주 금액, VAT 별도)`}` : '';
   $('or-go').disabled = !rows.length || bad > 0 || !ok;
 }
 function orTab(t) {
@@ -986,13 +992,13 @@ $('or-file').onchange = async e => {
     const [head = [], ...data] = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '', range });
     const hdr = head.map(h => String(h).replace(/\s+/g, '')), col = re => hdr.findIndex(h => re.test(h));
     const c = { kw: col(/키워드/), url: col(/단독|상품url/i), ourl: col(/원부/), start: col(/시작일|진행여부/), days: col(/일수/), daily: col(/일목표/) };
-    const miss = [['순위키워드', c.kw], ['상품URL', c.url], ['당일 진행 여부', c.start], ['일수', c.days], ['일목표', c.daily]].filter(([, i]) => i < 0).map(([n]) => n);
+    const miss = [['순위키워드', c.kw], ['상품URL', c.url], ['당일 진행 여부', c.start], ...(advOrder() ? [] : [['일수', c.days], ['일목표', c.daily]])].filter(([, i]) => i < 0).map(([n]) => n);
     if (miss.length) throw new Error(`엑셀 첫 줄(헤더)에서 다음 항목을 찾을 수 없습니다: ${miss.join(', ')}\n양식 다운로드로 받은 파일에 작성해 주세요.`);
     const num = v => String(v).trim() === '' ? NaN : Number(v);
     xRows = data.filter(r => String(r[c.kw]).trim() || String(r[c.url]).trim()).map(r => {
       const raw = String(r[c.start]).trim(), off = WHEN[raw];
       return { kw: String(r[c.kw]).trim(), url: String(r[c.url]).trim(), ourl: c.ourl < 0 ? '' : String(r[c.ourl]).trim(), raw, start: off === undefined ? '' : addDays(today(), off),
-        days: num(r[c.days]), daily: num(r[c.daily]), daysRaw: String(r[c.days]).trim(), dailyRaw: String(r[c.daily]).trim() };
+        days: num(r[c.days]), daily: num(r[c.daily]), daysRaw: String(r[c.days] ?? '').trim(), dailyRaw: String(r[c.daily] ?? '').trim() };
     });
     if (!xRows.length) throw new Error('접수할 줄이 없습니다.');
     if (xRows.length > MAX_QTY) { xRows = []; throw new Error(`한 번에 ${MAX_QTY}건까지 접수할 수 있습니다.`); }
@@ -1004,8 +1010,9 @@ function openOrder(sub) {
   if (!(USER.price > 0)) return alert('단가가 설정되지 않았습니다. 관리자에게 문의해 주세요.');
   if (closedNow()) return alert(closedMsg());
   orderSub = sub;
+  $('or-term').textContent = termText(advOrder());
   $('or-user').style.display = sub === null ? 'none' : '';
-  if (sub !== null) $('or-user').innerHTML = '<option value="">-- 하부점 선택 --</option>' + SUBS.filter(u => !u.blocked && !u.deleted).map(u => `<option value="${esc(u.id)}">${esc(u.company)} (${esc(u.id)})</option>`).join('');
+  if (sub !== null) $('or-user').innerHTML = '<option value="">-- 광고주 선택 --</option>' + SUBS.filter(u => !u.blocked && !u.deleted).map(u => `<option value="${esc(u.id)}">${esc(u.company)} (${esc(u.id)})</option>`).join('');
   xRows = []; $('or-xinfo').textContent = ''; $('or-rows').innerHTML = ''; orAddRow(); orTab('xlsx');  // 기본 = 엑셀 접수 탭
   $('m-order').classList.add('show');
 }
@@ -1019,9 +1026,9 @@ $('or-go').onclick = () => busy($('or-go'), async () => {
   if (!rows.length) throw new Error('접수할 줄이 없습니다.');
   if (bad >= 0) throw new Error(`${bad + 1}번째 줄: ${orderErr(rows[bad])}`);
   const u = orderUser(), amt = rows.reduce((a, r) => a + orderAmt(r), 0);
-  if (!u) throw new Error('대상 하부점을 선택해 주세요.');
+  if (!u) throw new Error('대상 광고주를 선택해 주세요.');
   if (!confirm(orderSub === null ? `캠페인 ${rows.length}개를 접수합니다. (결제 금액 VAT 포함 ${won(Math.round(amt * VAT))}원)`
-    : `${u.company}에 캠페인 ${rows.length}개를 접수합니다. (하부점 금액 ${won(amt)}원, VAT 별도)`)) return;
+    : `${u.company}에 캠페인 ${rows.length}개를 접수합니다. (광고주 금액 ${won(amt)}원, VAT 별도)`)) return;
   const r = await api('/shop-order', { ...(orderSub === null ? {} : { userId: orderSub }), items: rows.map(({ kw, url, ourl, start, days, daily }) => ({ kw, url, ourl, start, days, daily })), xlsx: orderTab === 'xlsx', reqId: newReqId() });
   $('m-order').classList.remove('show');
   if (orderSub === null) { filter = 'wait'; render(); }
@@ -1065,7 +1072,7 @@ $('settle-xlsx').onclick = () => saveXlsx('정산내역',
   [18, 10, 8, 6, 8, 12, 18, 18, 16, 10]);
 
 /* ── 변경 이력 ── */
-// 변경 이력 줄 — 본인(내 캠페인)·하부점(총판 관리) 공용, withSub면 하부점 칸 추가
+// 변경 이력 줄 — 본인(내 캠페인)·광고주(총판 관리) 공용, withSub면 광고주 칸 추가
 // 접수번호 열 = 표 번호 열 아래 '#n'과 같은 번호(발급 묶음은 그 안의 캠페인 번호들) — 3개 이상 이어지면 '#n~m'(어드민 쇼핑관리와 같은 표기)
 const noLabel = nos => {
   nos = [...new Set(nos)].sort((a, b) => a - b);
@@ -1114,9 +1121,9 @@ $('pw-go').onclick = () => busy($('pw-go'), async () => {
 });
 
 /* ── 총판 ── */
-// 하부점 발급분 = 총판이 하이어에 낼 돈(총판 단가·distPaidAt) — 내 정산 내역에 합침
+// 광고주 발급분 = 총판이 하이어에 낼 돈(총판 단가·distPaidAt) — 내 정산 내역에 합침
 const subName = id => (SUBS.find(u => u.id === id) || {}).company || id;
-// 총판 쪽 금액(distUnit·distPrice·distRefund·distPaid*)은 shop/dist_bills/{하부점}/i{no} — 하부점은 못 읽는 경로라 따로 받아 합침
+// 총판 쪽 금액(distUnit·distPrice·distRefund·distPaid*)은 shop/dist_bills/{광고주}/i{no} — 광고주는 못 읽는 경로라 따로 받아 합침
 const subIssues = () => Object.entries(SUB_ISSUES).flatMap(([u, l]) => l.map(is => ({ ...is, ...DIST_BILLS[u]?.[`i${is.no}`], userId: u })));
 const subSlots = () => Object.entries(SUB_SLOTS).flatMap(([u, l]) => l.map(x => ({ ...x, userId: u })));
 function watchSubs(fail) {
@@ -1140,12 +1147,12 @@ function renderDist() {
   if (USER.role !== 'dist') return;
   const opts = all => (all ? `<option value="">${all}</option>` : '') + SUBS.map(u => `<option value="${esc(u.id)}">${esc(u.company)} (${esc(u.id)})</option>`).join('');
   const keep = (id, html) => { const el = $(id), v = el.value; el.innerHTML = html; el.value = v; if (el.selectedIndex < 0) el.selectedIndex = 0; };
-  keep('ds-user', opts('전체 하부점')); keep('dt-user', opts('전체 하부점')); keep('dh-user', opts('전체 하부점'));
-  keep('int-who', '<option value="">전체</option><option value="self">직접 접수</option><option value="sub">하부점 전체</option>' + SUBS.map(u => `<option value="${esc(u.id)}">하부점 · ${esc(u.company)}</option>`).join(''));
+  keep('ds-user', opts('전체 광고주')); keep('dt-user', opts('전체 광고주')); keep('dh-user', opts('전체 광고주'));
+  keep('int-who', '<option value="">전체</option><option value="self">직접 접수</option><option value="sub">광고주 전체</option>' + SUBS.map(u => `<option value="${esc(u.id)}">광고주 · ${esc(u.company)}</option>`).join(''));
   renderDSlots(); renderDSettle(); renderDHistory(); renderDUsers(); renderIntSettle();
 }
 
-/* 통합 정산 내역 — 직접 접수(본인 ISSUES) + 하부점 접수(총판 쪽 금액: 총판 단가·총판 입금 distPaidAt·하이어 추가 환불 adj·autoAdj) */
+/* 통합 정산 내역 — 직접 접수(본인 ISSUES) + 광고주 접수(총판 쪽 금액: 총판 단가·총판 입금 distPaidAt·하이어 추가 환불 adj·autoAdj) */
 const distView = is => ({ ...is, _sub: is.userId, price: is.distPrice || 0, unit: is.distUnit, refund: (is.distRefund || 0) + (is.adj || 0) + (is.autoAdj || 0), paidAt: is.distPaidAt || '' });
 let intRows = [];
 function renderIntSettle() {
@@ -1159,15 +1166,15 @@ function renderIntSettle() {
   intRows = byBatch(all.filter(is => (!who || (who === 'self' ? !is._sub : who === 'sub' ? !!is._sub : is._sub === who))
     && (!from || is.at.slice(0, 10) >= from) && (!to || is.at.slice(0, 10) <= to)).sort((a, b) => (b.at || '').localeCompare(a.at || '') || b.no - a.no))
     .filter(g => !st || (st === 'paid') === gPaid(g));
-  $('int-rows').innerHTML = pageOf(intRows, 'int', renderIntSettle).map(g => `<tr><td>${md(g[0].at)}</td><td>${g[0]._sub ? `<span style="color:var(--text2)">하부점</span> ${esc(subName(g[0]._sub))}` : '직접 접수'}</td>${gCells(g)}</tr>`).join('') || '<tr><td colspan="9" style="height:120px;color:var(--muted)">정산 내역이 없습니다.</td></tr>';
+  $('int-rows').innerHTML = pageOf(intRows, 'int', renderIntSettle).map(g => `<tr><td>${md(g[0].at)}</td><td>${g[0]._sub ? `<span style="color:var(--text2)">광고주</span> ${esc(subName(g[0]._sub))}` : '직접 접수'}</td>${gCells(g)}</tr>`).join('') || '<tr><td colspan="9" style="height:120px;color:var(--muted)">정산 내역이 없습니다.</td></tr>';
 }
 ['int-who', 'int-st', 'int-from', 'int-to'].forEach(id => $(id).onchange = () => { PAGE.int = 1; renderIntSettle(); });
 $('int-xlsx').onclick = () => saveXlsx('통합정산내역',
   ['접수일시', '구분', '단가(원)', '캠페인 수', '일수', '일 목표', '전체 목표 합산', '정산 금액(VAT 별도)', '입금액(VAT 포함)', '환불 금액(VAT 별도)', '정산상태'],
-  intRows.map(g => [g[0].at, g[0]._sub ? `하부점 ${subName(g[0]._sub)}` : '직접 접수', ...gXlsx(g)]),
+  intRows.map(g => [g[0].at, g[0]._sub ? `광고주 ${subName(g[0]._sub)}` : '직접 접수', ...gXlsx(g)]),
   [18, 18, 10, 8, 6, 8, 12, 18, 18, 16, 10]);
 
-/* 하부점 접수 현황 */
+/* 광고주 접수 현황 */
 function renderDSlots() {
   const uid = $('ds-user').value, q = $('ds-q').value.trim(), noEnd = $('ds-noend').checked, dash = '<span class="empty">미세팅</span>';
   const rows = subSlots().filter(x => (!uid || x.userId === uid) && (!q || (x.kw || '').includes(q) || (x.mid || '').includes(q)) && !(noEnd && closedState(slotState(x)))).sort(newestFirst);
@@ -1188,7 +1195,7 @@ $('ds-rows').onclick = e => {
 ['ds-user', 'ds-q', 'ds-noend'].forEach(id => { $(id).oninput = $(id).onchange = () => { PAGE.ds = 1; renderDSlots(); }; });
 $('dh-user').onchange = () => { PAGE.dh = 1; renderDHistory(); };
 
-/* 하부점 정산(하부점 → 총판, 하부점 단가) */
+/* 광고주 정산(광고주 → 총판, 광고주 단가) */
 function renderDSettle() {
   const all = subIssues(), live = all.filter(is => !is.revokedAt), unpaid = live.filter(is => !is.paidAt);
   const sum = arr => arr.reduce((a, is) => a + billOf(is), 0);
@@ -1199,7 +1206,7 @@ function renderDSettle() {
   const rows = byBatch(all.filter(is => (!uid || is.userId === uid) && !is.revokedAt).sort((a, b) => (b.at || '').localeCompare(a.at || '') || b.no - a.no))
     .filter(g => !st || (st === 'paid') === gPaid(g));
   const picked = new Set([...document.querySelectorAll('.dt-cb:checked')].map(c => c.value));  // 실시간 갱신에도 체크 유지
-  // 체크·버튼 값 = 하부점|발급번호,발급번호…(줄 하나 = 엑셀 한 번에 들어온 발급 건들)
+  // 체크·버튼 값 = 광고주|발급번호,발급번호…(줄 하나 = 엑셀 한 번에 들어온 발급 건들)
   $('dt-rows').innerHTML = pageOf(rows, 'dt', renderDSettle).map(g => {
     const k = `${g[0].userId}|${g.map(is => is.no).join(',')}`, ek = esc(k);
     return `<tr><td><input type="checkbox" class="dt-cb" value="${ek}"${picked.has(k) ? ' checked' : ''}></td><td>${md(g[0].at)}</td><td>${esc(subName(g[0].userId))}</td>${gCells(g)}
@@ -1212,7 +1219,7 @@ const dtKeys = v => { const [uid, nos] = v.split('|'); return nos.split(',').map
 const dtPicked = () => { const k = new Set([...document.querySelectorAll('.dt-cb:checked')].flatMap(c => dtKeys(c.value))); return subIssues().filter(is => k.has(`${is.userId}|${is.no}`) && !is.revokedAt); };
 function dtCount() { const n = document.querySelectorAll('.dt-cb:checked').length; $('dt-n').textContent = n ? `${n}건 선택` : ''; }
 $('dt-all').onclick = e => { document.querySelectorAll('.dt-cb').forEach(c => c.checked = e.target.checked); dtCount(); };
-// 일괄 입금 확인·취소(하부점 → 총판 돈)
+// 일괄 입금 확인·취소(광고주 → 총판 돈)
 function dtBulk(on, btn) {
   const sel = dtPicked(), todo = sel.filter(is => !!is.paidAt !== on);
   if (!sel.length) return alert('항목을 선택해 주세요.');
@@ -1234,7 +1241,7 @@ $('dt-rows').onclick = e => {
   busy(btn, () => api('/shop-paid', { items: g.map(is => ({ userId: is.userId, issueNo: is.no })), paid: on === '1' }));
 };
 
-/* 하부점 관리 */
+/* 광고주 관리 */
 function renderDUsers() {
   const iss = subIssues(), slots = subSlots();
   $('du-rows').innerHTML = pageOf(SUBS.filter(u => !u.deleted), 'du', renderDUsers).map(u => {
@@ -1243,19 +1250,19 @@ function renderDUsers() {
     return `<tr><td>${esc(u.createdAt)}</td><td>${last ? last.slice(0, 10) : '-'}</td><td><b data-supop="${esc(u.id)}" style="cursor:pointer;text-decoration:underline" title="정산 요약">${esc(u.company)}</b></td><td>${won(u.price)}</td><td>${esc(u.id)}</td><td>${own}</td>
       <td><span class="badge ${u.blocked ? 'b-end' : 'b-run'}">${u.blocked ? '차단' : '사용'}</span></td>
       <td><button class="btn sm" data-sedit="${esc(u.id)}">수정</button> <button class="btn sm" data-sblock="${esc(u.id)}" style="color:${u.blocked ? '#059669' : 'var(--danger)'}">${u.blocked ? '해제' : '차단'}</button></td></tr>`;
-  }).join('') || '<tr><td colspan="8" style="height:120px;color:var(--muted)">하부점이 없습니다. 오른쪽 위 \'하부점 추가\'로 만드세요.</td></tr>';
+  }).join('') || '<tr><td colspan="8" style="height:120px;color:var(--muted)">광고주가 없습니다. 오른쪽 위 \'광고주 추가\'로 만드세요.</td></tr>';
 }
 function openSub(id) {
   subEditId = id || null;
   const u = SUBS.find(x => x.id === id) || { company: '', id: '', price: '' };
-  $('sub-title').textContent = id ? '하부점 정보 수정' : '하부점 추가';
+  $('sub-title').textContent = id ? '광고주 정보 수정' : '광고주 추가';
   $('sub-pw-l').innerHTML = id ? '비밀번호 <em style="color:var(--muted)">바꿀 때만</em>' : '비밀번호 <em>필수</em>';
   $('sub-company').value = u.company; $('sub-id').value = u.id; $('sub-id').disabled = !!id;
   $('sub-pw').value = ''; $('sub-price').value = u.price;
   $('m-sub').classList.add('show');
 }
 $('du-add').onclick = () => openSub(null);
-// 하부점 정산 요약 팝업 — 어드민 대행사 팝업과 같은 구성(하부점 → 총판 돈, 하부점 단가)
+// 광고주 정산 요약 팝업 — 어드민 대행사 팝업과 같은 구성(광고주 → 총판 돈, 광고주 단가)
 function subPopup(id) {
   const u = SUBS.find(x => x.id === id); if (!u) return;
   const active = subSlots().filter(x => x.userId === id && slotState(x) === 'run');
