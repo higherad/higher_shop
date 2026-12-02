@@ -159,6 +159,14 @@
   .box table .bad { border-color:var(--danger); background:#fef2f2; }
   html[data-theme="dark"] .box table .bad { background:rgba(239,68,68,.15); }
   .box table input, .box table select { width:100%; padding:6px 8px; border:1px solid var(--border); border-radius:6px; font-size:12px; }
+  /* 휴무 안내 팝업 */
+  .hol-box { width:300px; padding:22px 20px 14px; text-align:center; }
+  .hol-msg { margin:10px 0 0; font-size:12px; line-height:1.6; color:var(--text2); }
+  .hol-list { display:flex; flex-direction:column; gap:6px; margin:14px 0; }
+  .hol-row { display:flex; align-items:center; justify-content:space-between; padding:10px 12px; border:1px solid var(--border); border-radius:10px; background:var(--panel2); }
+  .hol-row b { font-size:14px; } .hol-row span { font-size:12px; font-weight:700; color:var(--danger); }
+  .hol-ok { width:100%; justify-content:center; padding:10px; font-size:13px; }
+  .hol-skip { display:block; margin:8px auto 0; border:none; background:none; color:var(--muted); font-size:12px; cursor:pointer; }
   .box .fbtns { display:flex; justify-content:flex-end; gap:8px; margin-top:18px; }
   .page { display:none; } .page.show { display:block; }
   .nav-label { font-size:10px; color:var(--muted); letter-spacing:1.5px; padding:16px 12px 6px; }
@@ -540,6 +548,15 @@
 </div></div>
 
 <!-- 비밀번호 변경 -->
+<!-- 휴무 안내 — 7일 안 휴무일이 있으면 로그인 후 띄움, '오늘 하루 안 보기'면 그날은 안 띄움 -->
+<div class="ov" id="m-hol"><div class="box hol-box">
+  <h3>접수 휴무 안내</h3>
+  <p class="hol-msg">항상 이용해 주셔서 감사합니다.<br>아래 휴무일에는 접수가 불가하오니<br>이용에 참고 부탁드립니다.</p>
+  <div class="hol-list" id="hol-list"></div>
+  <button class="btn pri hol-ok" data-close="m-hol">확인</button>
+  <button class="hol-skip" id="hol-today">오늘 하루 안 보기</button>
+</div></div>
+
 <div class="ov" id="m-pw"><div class="box" style="width:400px">
   <h3>비밀번호 변경</h3>
   <div class="fgrid" style="margin-top:16px">
@@ -600,11 +617,23 @@ const closedMsg = () => {
   const head = closedDay(today()) ? '오늘은 접수 휴무일입니다.' : `오늘 접수는 ${ocfg().cutoff}시에 마감됐습니다.`;
   return nxt ? `${head}\n${+nxt.slice(5, 7)}월 ${+nxt.slice(8)}일(${WEEK[new Date(nxt + 'T00:00:00Z').getUTCDay()]})부터 접수할 수 있습니다.` : head;
 };
-// 안내 문구(이용 방법·접수 팝업) — 예: '평일 17시 마감 · 토·일 접수 불가 · 휴무 12/25'
+// 안내 문구(이용 방법·접수 팝업, 휴무일은 7일 전부터 표시) — 예: '평일 17시 마감 · 주말 접수 불가 · 휴무 12/25', 일요일만이면 '일요일 접수 불가'
+// 7일 안(오늘 포함) 휴무일 — 안내 문구·휴무 팝업 공용
+const soonHolidays = () => ocfg().holidays.filter(d => d >= today() && d <= addDays(today(), 7)).sort();
+// 휴무 팝업 = 7일 안 휴무일이 있으면 로그인·설정 변경 때 띄움. '오늘 하루 안 보기' = localStorage shop_hol_notice(날짜|휴무 목록 — 목록 바뀌면 다시 뜸)
+const holKey = () => `${today()}|${soonHolidays().join(',')}`;
+const holidayNotice = () => {
+  const hol = soonHolidays();
+  if (!hol.length) return;
+  try { if (localStorage.getItem('shop_hol_notice') === holKey()) return; } catch (e) {}
+  $('hol-list').innerHTML = hol.map(d => { const n = (new Date(d) - new Date(today())) / 864e5;
+    return `<div class="hol-row"><b>${+d.slice(5, 7)}월 ${+d.slice(8)}일 (${WEEK[new Date(d + 'T00:00:00Z').getUTCDay()]})</b><span>${n ? `D-${n}` : '오늘'}</span></div>`; }).join('');
+  $('m-hol').classList.add('show');
+};
 const cutoffText = () => {
   const c = ocfg(), offs = [...c.off].map(Number).sort((a, b) => ((a + 6) % 7) - ((b + 6) % 7)), wk = offs.length === 2 && offs.includes(0) && offs.includes(6);
-  const hol = c.holidays.filter(d => d >= today()).slice(0, 5).map(d => `${+d.slice(5, 7)}/${+d.slice(8)}`);
-  return [c.cutoff < 24 && `${wk ? '평일 ' : ''}${c.cutoff}시 마감`, offs.length && (wk ? '주말 접수 불가' : `${offs.map(i => WEEK[i]).join('·')} 접수 불가`), hol.length && `휴무 ${hol.join('·')}`].filter(Boolean).join(' · ') || '마감 없음';
+  const hol = soonHolidays().slice(0, 5).map(d => `${+d.slice(5, 7)}/${+d.slice(8)}`);
+  return [c.cutoff < 24 && `${wk ? '평일 ' : ''}${c.cutoff}시 마감`, offs.length && (wk ? '주말 접수 불가' : `${offs.map(i => WEEK[i] + '요일').join('·')} 접수 불가`), hol.length && `휴무 ${hol.join('·')}`].filter(Boolean).join(' · ') || '마감 없음';
 };
 const drawCutoff = () => document.querySelectorAll('.cutoff-txt').forEach(el => { el.textContent = cutoffText(); });
 // 발급 건 price = 단가 × 일수 × 일 목표(슬롯 1개 금액). days 없는 옛 건 = 7일·100개
@@ -801,7 +830,7 @@ onAuthStateChanged(auth, user => {
   unsubs.push(onValue(ref(db, `shop/slots/${ME}`), s => { SLOTS = Object.values(s.val() || {}); render(); }, fail));
   RANKS = {};
   unsubs.push(onValue(ref(db, `shop/ranks/${ME}`), s => { RANKS[ME] = s.val() || {}; render(); }, fail));
-  unsubs.push(onValue(ref(db, 'shop/order_cfg'), s => { ORDER_CFG = s.val() || {}; drawCutoff(); }, e => console.error(e)));  // 못 읽어도 기본값(서버가 다시 판단)
+  unsubs.push(onValue(ref(db, 'shop/order_cfg'), s => { ORDER_CFG = s.val() || {}; drawCutoff(); holidayNotice(); }, e => console.error(e)));  // 못 읽어도 기본값(서버가 다시 판단)
 });
 
 /* ── 내 슬롯 관리 ── */
@@ -1304,6 +1333,7 @@ $('sub-save').onclick = () => busy($('sub-save'), async () => {
 });
 
 /* ── 공통 ── */
+$('hol-today').onclick = () => { try { localStorage.setItem('shop_hol_notice', holKey()); } catch (e) {} $('m-hol').classList.remove('show'); };
 document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => $(b.dataset.close).classList.remove('show'));
 const closeMenu = () => { document.body.classList.remove('menu'); $('m-menu').textContent = '☰'; };
 $('m-menu').onclick = () => { const on = document.body.classList.toggle('menu'); $('m-menu').textContent = on ? '✕' : '☰'; };
