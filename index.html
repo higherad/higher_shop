@@ -138,6 +138,10 @@
   .badge { display:inline-block; padding:2px 8px; border-radius:10px; font-size:11px; font-weight:700; }
   .b-run { background:#ecfdf5; color:#059669; } .b-empty { background:#f1f5f9; color:#64748b; }
   .b-ext { background:#fffbeb; color:#b45309; } .b-wait { background:#eff6ff; color:#2563eb; } .b-req { background:#eef2ff; color:var(--acc); } .b-end { background:#fef2f2; color:var(--danger); } .b-done { background:var(--danger); color:#fff; }
+  /* 다크: 배지 연한 배경 → 반투명(흰 바탕 배지가 튀지 않게) */
+  html[data-theme="dark"] .b-run { background:rgba(16,185,129,.15); color:#34d399; } html[data-theme="dark"] .b-empty { background:rgba(148,163,184,.15); color:#94a3b8; }
+  html[data-theme="dark"] .b-ext { background:rgba(245,158,11,.15); color:#fbbf24; } html[data-theme="dark"] .b-wait { background:rgba(59,130,246,.15); color:#60a5fa; }
+  html[data-theme="dark"] .b-req { background:rgba(99,102,241,.18); color:#a5b4fc; } html[data-theme="dark"] .b-end { background:rgba(239,68,68,.15); color:#f87171; }
   .st-g { color:#059669; font-weight:600; } .st-n { color:#64748b; font-weight:600; } .st-r { color:var(--danger); font-weight:600; }
   .pagination { display:flex; justify-content:center; flex-wrap:wrap; gap:5px; margin-top:16px; }
   .pg-btn { width:30px; height:30px; border:1px solid var(--border); background:var(--panel); border-radius:6px; font-size:12px; cursor:pointer; color:var(--text2); display:flex; align-items:center; justify-content:center; }
@@ -153,6 +157,7 @@
   .box { background:var(--panel); border-radius:14px; padding:24px 26px; width:760px; max-height:85vh; overflow:auto; box-shadow:0 20px 60px rgba(0,0,0,.2); }
   .box h3 { margin:0 0 4px; font-size:17px; } .box .sub { color:var(--text2); font-size:12px; margin-bottom:16px; }
   .box table .bad { border-color:var(--danger); background:#fef2f2; }
+  html[data-theme="dark"] .box table .bad { background:rgba(239,68,68,.15); }
   .box table input, .box table select { width:100%; padding:6px 8px; border:1px solid var(--border); border-radius:6px; font-size:12px; }
   .box .fbtns { display:flex; justify-content:flex-end; gap:8px; margin-top:18px; }
   .page { display:none; } .page.show { display:block; }
