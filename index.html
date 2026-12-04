@@ -537,7 +537,7 @@
     <button class="btn" id="or-add" style="margin-top:10px"><i data-lucide="plus"></i>캠페인 추가</button>
   </div>
   <div id="or-xlsx" style="display:none">
-    <div class="bar" style="justify-content:flex-end"><span id="or-xinfo" style="color:var(--text2)"></span><button class="btn" id="or-tmpl"><i data-lucide="download"></i>양식 다운로드</button><button class="btn pri" id="or-pick"><i data-lucide="upload"></i>엑셀 선택</button>
+    <div class="bar" style="justify-content:flex-end"><span id="or-xinfo" style="color:var(--text2)"></span><button class="btn" id="or-tmpl"><i data-lucide="download"></i>양식 받기</button><button class="btn pri" id="or-pick"><i data-lucide="upload"></i>엑셀 올리기</button>
       <input type="file" id="or-file" accept=".xlsx,.xls" style="display:none"></div>
     <div class="tbl-wrap" style="max-height:45vh"><table>
       <thead><tr><th>#</th><th>순위 키워드</th><th>상품 URL</th><th>원부 URL</th><th>시작일</th><th>일수</th><th>일 목표</th><th>수량</th><th>금액</th><th>상태</th></tr></thead>
@@ -1000,7 +1000,7 @@ function orSync() {
   else $('or-xrows').innerHTML = rows.map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.kw) || '-'}</td><td style="text-align:left;max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r.url) || '-'}</td><td style="text-align:left;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r.ourl) || '-'}</td>
       <td>${esc(r.raw) || '-'}</td><td>${r.days}</td><td>${Number.isInteger(r.n) && r.n > 0 ? r.daily.toLocaleString() : '-'}</td><td>${r.nRaw === '' ? 1 : esc(r.nRaw)}</td>
       <td>${errs[i] || !ok ? '-' : won(orderAmt(r)) + '원'}</td><td>${errs[i] ? `<span class="badge b-end">${errs[i]}</span>` : '<span class="badge b-run">정상</span>'}</td></tr>`).join('')
-    || '<tr><td colspan="10" style="height:100px;text-align:center;color:var(--muted)">양식 다운로드로 받은 파일에 작성한 뒤 엑셀 선택을 눌러 주세요.</td></tr>';
+    || '<tr><td colspan="10" style="height:100px;text-align:center;color:var(--muted)">양식 받기로 받은 파일에 작성한 뒤 엑셀 올리기를 눌러 주세요.</td></tr>';
   const bad = errs.filter(Boolean).length, amt = rows.reduce((a, r, i) => a + (errs[i] ? 0 : orderAmt(r)), 0);
   $('or-sum').innerHTML = rows.length && ok ? `${bad ? `<b style="color:var(--danger)">오류 ${bad}건</b> · ` : ''}${rows.length}건 합계 <b style="color:var(--text);font-size:15px">${orderSub === null ? `${won(Math.round(amt * VAT))}원</b> (VAT 포함)` : `${won(amt)}원</b> (광고주 금액, VAT 별도)`}` : '';
   $('or-go').disabled = !rows.length || bad > 0 || !ok;
