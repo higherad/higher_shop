@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) document.querySelector('meta[name=viewport]').content += ', maximum-scale=1';</script>  <!-- 아이폰: 16px 미만 입력칸 누를 때 화면 자동 확대 막음 -->
 <title>바구니</title>
 <script>
   // 로그인했던 브라우저면 세션 복원이 끝날 때까지 로그인 화면을 그리지 않음(새로고침 때 로그인 화면이 깜빡이는 것 방지)
@@ -208,6 +209,25 @@
     #m-edit td.ed-hide { display:none; }
     #m-edit input { padding:10px !important; font-size:14px !important; }
     #m-order table { min-width:820px; }
+    /* 목록 표 → 카드(.tbl-wrap[data-card]) — 칸 이름은 아래 스크립트가 data-l에 넣음, data-card 열이 카드 제목, 상태·관리 버튼은 제목 오른쪽 */
+    .tbl-wrap[data-card] { background:none; border:0; overflow:visible; }
+    .tbl-wrap[data-card] table, .tbl-wrap[data-card] tbody { display:block; }
+    .tbl-wrap[data-card] thead { display:none; }
+    .tbl-wrap[data-card] tbody tr { display:flex; flex-wrap:wrap; align-items:flex-start; gap:8px 10px; background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:12px 14px; margin-bottom:10px; }
+    .tbl-wrap[data-card] tbody td { display:block; flex:0 0 calc((100% - 20px) / 3); min-width:0; order:6; padding:0; border:0; text-align:left; white-space:normal !important; overflow-wrap:anywhere; }
+    .tbl-wrap[data-card] tbody td::before { content:attr(data-l); display:block; font-size:11px; color:var(--text2); font-weight:400; text-decoration:none; }
+    .tbl-wrap[data-card] tbody td:is([data-l=""], .card-chk, .card-st, .card-act, .card-title)::before { display:none; }
+    .tbl-wrap[data-card] td:is(.card-chk, .card-st, .card-act, .card-title) { flex:none; align-self:center; }
+    .tbl-wrap[data-card] td.card-chk { order:1; }
+    .tbl-wrap[data-card] td.card-title { flex:1 1 0; order:2; font-size:15px; font-weight:700; }
+    .tbl-wrap[data-card] td.card-st { order:3; }
+    .tbl-wrap[data-card] td.card-act { order:4; }
+    .tbl-wrap[data-card] tbody tr::after { content:''; flex-basis:100%; order:5; margin-top:-8px; }
+    .tbl-wrap[data-card] td[colspan] { flex-basis:100%; text-align:center; }
+    .tbl-wrap[data-card] td.card-hide { display:none; }   /* 순위 그래프 = 카드 누르면 팝업 */
+    .tbl-wrap[data-card] td.card-wide { flex-basis:100%; }   /* URL = 한 줄 전체, 넘치면 … */
+    .tbl-wrap[data-card] .pname { max-width:100% !important; display:block; white-space:nowrap; }
+    .tbl-wrap[data-card] .foot { padding:0 4px; }
   }
   #login.hide, html.boot #login { display:none; }
   button:disabled { opacity:.55; cursor:default; }
@@ -357,7 +377,7 @@
       <input class="grow" id="q" type="text" placeholder="키워드, MID 검색">
       <span style="color:var(--text2)">시작일</span><input id="d-from" type="date"> ~ <input id="d-to" type="date">
     </div>
-    <div class="tbl-wrap">
+    <div class="tbl-wrap" data-card="순위 키워드">
       <table>
         <thead><tr><th>번호</th><th>접수일</th><th>순위 키워드</th><th>MID</th><th>상품 URL</th><th>원부 URL</th><th>일 수</th><th>시작일</th><th>종료일</th><th>일 목표</th><th>남은 일</th><th>전일 순위</th><th>현재 순위</th><th>순위 변동</th><th>순위 그래프</th><th>상태</th><th>관리</th></tr></thead>
         <tbody id="slot-rows"><tr><td colspan="17" style="height:160px;color:var(--muted)">불러오는 중…</td></tr></tbody>
@@ -384,7 +404,7 @@
       <span style="color:var(--text2)">상태</span><select id="s-st"><option value="">정산 전체</option><option value="paid">정산완료</option><option value="unpaid">미정산</option></select>
       <span style="color:var(--text2)">접수일</span><input id="s-from" type="date"> ~ <input id="s-to" type="date">
     </div>
-    <div class="tbl-wrap"><table>
+    <div class="tbl-wrap" data-card="접수일시"><table>
       <thead><tr><th>접수일시</th><th>단가(원)</th><th>캠페인 수</th><th>전체 목표 합산</th><th>정산 금액(VAT 별도)</th><th>입금액(VAT 포함)</th><th>환불 금액</th><th>정산상태</th></tr></thead>
       <tbody id="settle-rows"></tbody>
     </table></div>
@@ -394,7 +414,7 @@
   <!-- 변경 이력 -->
   <section class="page" id="p-history">
     <div class="head"><div><h2>변경 이력</h2><p>캠페인 접수·수정·환불·입금 기록입니다.</p></div><div style="display:flex;gap:8px"><button class="btn app-theme" type="button" title="블랙/화이트 전환" aria-label="블랙/화이트 전환"></button></div></div>
-    <div class="tbl-wrap"><table>
+    <div class="tbl-wrap" data-card="일시"><table>
       <thead><tr><th>일시</th><th>구분</th><th>접수번호</th><th>내용</th></tr></thead>
       <tbody id="hist-rows"></tbody>
     </table></div>
@@ -420,7 +440,7 @@
       <input class="grow" id="ds-q" type="text" placeholder="키워드, MID 검색">
       <label><input type="checkbox" id="ds-noend" checked>종료 제외</label>
     </div>
-    <div class="tbl-wrap"><table>
+    <div class="tbl-wrap" data-card="순위 키워드"><table>
       <thead><tr><th>번호</th><th>접수일</th><th>광고주</th><th>순위 키워드</th><th>MID</th><th>상품 URL</th><th>원부 URL</th><th>일 수</th><th>시작일</th><th>종료일</th><th>일 목표</th><th>전일 순위</th><th>현재 순위</th><th>순위 변동</th><th>순위 그래프</th><th>상태</th><th>관리</th></tr></thead>
       <tbody id="ds-rows"></tbody>
     </table></div>
@@ -444,7 +464,7 @@
       <span style="margin-left:auto;display:inline-flex;gap:6px;align-items:center"><span id="dt-n" style="color:var(--text2)"></span>
         <button class="btn pri" id="dt-pay">입금 확인</button><button class="btn" id="dt-unpay">입금 취소</button></span>
     </div>
-    <div class="tbl-wrap"><table>
+    <div class="tbl-wrap" data-card="접수일시"><table>
       <thead><tr><th><input type="checkbox" id="dt-all"></th><th>접수일시</th><th>광고주</th><th>단가(원)</th><th>캠페인 수</th><th>전체 목표 합산</th><th>정산 금액(VAT 별도)</th><th>입금액(VAT 포함)</th><th>환불 금액</th><th>정산상태</th><th>액션</th></tr></thead>
       <tbody id="dt-rows"></tbody>
     </table></div>
@@ -455,7 +475,7 @@
   <section class="page" id="p-d-history">
     <div class="head"><div><h2>광고주 변경 이력</h2><p>광고주 캠페인 접수·환불·수정·입금 기록입니다.</p></div><div style="display:flex;gap:8px"><button class="btn app-theme" type="button" title="블랙/화이트 전환" aria-label="블랙/화이트 전환"></button></div></div>
     <div class="bar"><span style="color:var(--text2)">광고주</span><select id="dh-user"></select></div>
-    <div class="tbl-wrap"><table>
+    <div class="tbl-wrap" data-card="일시"><table>
       <thead><tr><th>일시</th><th>구분</th><th>광고주</th><th>접수번호</th><th>내용</th></tr></thead>
       <tbody id="dh-rows"></tbody>
     </table></div>
@@ -472,7 +492,7 @@
       <span style="color:var(--text2)">상태</span><select id="int-st"><option value="">정산 전체</option><option value="paid">정산완료</option><option value="unpaid">미정산</option></select>
       <span style="color:var(--text2)">접수일</span><input id="int-from" type="date"> ~ <input id="int-to" type="date">
     </div>
-    <div class="tbl-wrap"><table>
+    <div class="tbl-wrap" data-card="접수일시"><table>
       <thead><tr><th>접수일시</th><th>구분</th><th>단가(원)</th><th>캠페인 수</th><th>전체 목표 합산</th><th>정산 금액(VAT 별도)</th><th>입금액(VAT 포함)</th><th>환불 금액</th><th>정산상태</th></tr></thead>
       <tbody id="int-rows"></tbody>
     </table></div>
@@ -491,7 +511,7 @@
         <li><b>단가·차단</b><span>단가는 <em>수정</em>에서 변경 (이후 접수부터 적용)<br>거래를 멈출 땐 <em>차단</em></span></li>
       </ol>
     </details>
-    <div class="tbl-wrap"><table>
+    <div class="tbl-wrap" data-card="업체명"><table>
       <thead><tr><th>가입일</th><th>최종 접수일</th><th>업체명</th><th>단가(원)</th><th>아이디</th><th>캠페인 수</th><th>상태</th><th>관리</th></tr></thead>
       <tbody id="du-rows"></tbody>
     </table></div>
@@ -888,7 +908,8 @@ $('st-chips').onclick = e => { const f = e.target.dataset.f; if (f !== undefined
 // 행 버튼: 접수 전 = 수정, 진행중 = 환불(슬롯 하나씩)
 // 순위 그래프 칸 클릭 = 순위 추이 팝업(내 캠페인·광고주 표 공용)
 const openRank = e => {
-  const td = e.target.closest('[data-rk]'); if (!td) return false;
+  const td = e.target.closest('[data-rk]') || (matchMedia('(max-width:768px)').matches && !e.target.closest('a,button,input') && e.target.closest('tr')?.querySelector('[data-rk]'));   // 휴대폰은 카드 아무 데나
+  if (!td) return false;
   const [uid, no] = td.dataset.rk.split('|'), x = (uid === ME ? SLOTS : SUB_SLOTS[uid] || []).find(y => y.no === +no);
   if (x) rankPopup(x.kw, `MID ${x.mid}`, RANKS[uid]?.[`s${no}`]);
   return true;
@@ -1347,6 +1368,22 @@ setInterval(render, 60e3);  // 자정이 지나면 종료 상태 갱신
 lucide.createIcons();
 </script>
 <script>
+// 휴대폰 카드 표 — 칸마다 머리글 이름(data-l)과 자리(제목·상태·관리·체크박스·숨김) 클래스를 붙임. 표는 다시 그려지므로 tbody 변경 감시
+document.querySelectorAll('.tbl-wrap[data-card]').forEach(wrap => {
+  const names = [...wrap.querySelector('thead').rows[0].cells].map(th => th.textContent.trim());
+  const label = () => wrap.querySelectorAll('tbody td').forEach(td => {
+    const n = td.colSpan > 1 ? '' : names[td.cellIndex] || '';
+    td.dataset.l = n;
+    td.classList.toggle('card-title', !!n && n === wrap.dataset.card);
+    td.classList.toggle('card-chk', !n && !!td.querySelector('input[type=checkbox]'));
+    td.classList.toggle('card-st', n === '상태' || n === '정산상태');
+    td.classList.toggle('card-act', n === '관리' || n === '액션');
+    td.classList.toggle('card-hide', n === '순위 그래프');
+    td.classList.toggle('card-wide', n.endsWith('URL'));
+  });
+  label();
+  new MutationObserver(label).observe(wrap.querySelector('tbody'), { childList: true });
+});
 // 날짜 표시 yy-mm-dd — 화면 글자의 20yy-mm-dd만 줄임(DB 값·엑셀·입력칸 값·코드 비교는 yyyy-mm-dd 그대로).
 // higher index.html·tools date-short.js와 같은 코드
 (() => {
