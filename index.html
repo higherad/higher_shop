@@ -194,13 +194,13 @@
     /* 제목 줄 오른쪽에 버튼(아이콘만, 글자는 title), 테마 버튼은 맨 위 바 오른쪽 끝 하나만 */
     .head { align-items:center; gap:10px; }
     .head > div:last-child { flex:none; }
-    .head .btn:not(.app-theme) { font-size:0; gap:0; padding:9px; }
+    .head .btn { font-size:0; gap:0; padding:9px; }
     .head .btn svg { width:16px; height:16px; }
     .head .app-theme { display:none; }
-    .mtop .m-theme { margin-left:auto; font-size:18px; padding:0; }
+    .mtop .app-theme { margin-left:auto; font-size:18px; padding:0; }
     .head h2 { font-size:19px; }
     .bar { padding:10px; } .bar .grow { min-width:0; flex-basis:100%; }
-    .bar select { flex:1 1 0; min-width:0; }   /* 선택창은 남은 폭을 나눠 써서 옵션 글자가 길어도 라벨과 안 떨어짐 */
+    .bar select { flex:1 1 90px; min-width:0; }   /* 선택창은 남은 폭을 나눠 써서 옵션 글자가 길어도 라벨과 안 떨어짐 */
     .bar .dr { flex-basis:100%; gap:6px; } .bar .dr input { flex:1; min-width:0; }   /* 날짜 범위는 한 줄로 아래에 */
     .summary { grid-template-columns:repeat(3,1fr); gap:6px; }
     .card { padding:12px 6px; } .card .k { font-size:10px; } .card .v { font-size:15px; } .card .v span { font-size:11px !important; }
@@ -223,7 +223,7 @@
     .tbl-wrap[data-card] tbody tr { display:flex; flex-wrap:wrap; align-items:flex-start; gap:8px 10px; background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:12px 14px; margin-bottom:10px; }
     .tbl-wrap[data-card] tbody td { display:block; flex:0 0 calc((100% - 20px) / 3); min-width:0; order:6; padding:0; border:0; text-align:left; white-space:normal !important; overflow-wrap:anywhere; }
     .tbl-wrap[data-card] tbody td::before { content:attr(data-l); display:block; font-size:11px; color:var(--text2); font-weight:400; text-decoration:none; }
-    .tbl-wrap[data-card] tbody td:is([data-l=""], .card-chk, .card-st, .card-act, .card-title)::before { display:none; }
+    .tbl-wrap[data-card] tbody td:is([data-l=""], .card-st, .card-act, .card-title)::before { display:none; }
     .tbl-wrap[data-card] td:is(.card-chk, .card-st, .card-act, .card-title) { flex:none; align-self:center; }
     .tbl-wrap[data-card] td.card-chk { order:1; }
     .tbl-wrap[data-card] td.card-title { flex:1 1 0; order:2; font-size:15px; font-weight:700; }
@@ -335,7 +335,7 @@
   </script>
 </div>
 
-<div class="mtop"><button type="button" id="m-menu" aria-label="메뉴">☰</button><div class="logo"><div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 10 9 4M18.5 10 15 4"/><path d="M3 10h18l-1.8 8.4a2 2 0 0 1-2 1.6H6.8a2 2 0 0 1-2-1.6z"/><path d="M9.5 13.5v3M14.5 13.5v3"/></svg></div><div class="logo-txt"><b>바구니</b><small>BAGUNI</small></div></div><button class="app-theme m-theme" type="button" title="블랙/화이트 전환" aria-label="블랙/화이트 전환"></button></div>
+<div class="mtop"><button type="button" id="m-menu" aria-label="메뉴">☰</button><div class="logo"><div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 10 9 4M18.5 10 15 4"/><path d="M3 10h18l-1.8 8.4a2 2 0 0 1-2 1.6H6.8a2 2 0 0 1-2-1.6z"/><path d="M9.5 13.5v3M14.5 13.5v3"/></svg></div><div class="logo-txt"><b>바구니</b><small>BAGUNI</small></div></div><button class="app-theme" type="button" title="블랙/화이트 전환" aria-label="블랙/화이트 전환"></button></div>
 <aside>
   <div class="brand"><div class="logo"><div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 10 9 4M18.5 10 15 4"/><path d="M3 10h18l-1.8 8.4a2 2 0 0 1-2 1.6H6.8a2 2 0 0 1-2-1.6z"/><path d="M9.5 13.5v3M14.5 13.5v3"/></svg></div><div class="logo-txt"><b>바구니</b><small>BAGUNI</small></div></div></div>
   <div class="nav-label" id="own-label" style="display:none;padding-top:0">접수 관리</div>
@@ -364,8 +364,8 @@
     <div class="head">
       <div><h2>내 캠페인 관리</h2><p>캠페인을 접수하고 진행 상황을 확인합니다.</p></div>
       <div style="display:flex;gap:8px">
-        <button class="btn pri" id="order-open" title="접수" aria-label="접수"><i data-lucide="clipboard-plus"></i>접수</button>
-        <button class="btn" id="slot-xlsx" title="엑셀 받기" aria-label="엑셀 받기"><i data-lucide="download"></i>엑셀 받기</button>
+        <button class="btn pri" id="order-open" title="접수"><i data-lucide="clipboard-plus"></i>접수</button>
+        <button class="btn" id="slot-xlsx" title="엑셀 받기"><i data-lucide="download"></i>엑셀 받기</button>
         <button class="btn app-theme" type="button" title="블랙/화이트 전환" aria-label="블랙/화이트 전환"></button>
       </div>
     </div>
@@ -397,7 +397,7 @@
   <!-- 정산 내역 -->
   <section class="page" id="p-settle">
     <div class="head"><div><h2>정산 내역</h2><p>접수한 캠페인의 결제 금액과 입금 상태입니다.</p></div>
-      <div style="display:flex;gap:8px"><button class="btn" id="settle-xlsx" title="엑셀 받기" aria-label="엑셀 받기"><i data-lucide="download"></i>엑셀 받기</button><button class="btn app-theme" type="button" title="블랙/화이트 전환" aria-label="블랙/화이트 전환"></button></div></div>
+      <div style="display:flex;gap:8px"><button class="btn" id="settle-xlsx" title="엑셀 받기"><i data-lucide="download"></i>엑셀 받기</button><button class="btn app-theme" type="button" title="블랙/화이트 전환" aria-label="블랙/화이트 전환"></button></div></div>
         <details class="guide" id="g-settle">
       <summary>이용 방법</summary>
       <ol>
@@ -431,7 +431,7 @@
   <!-- 총판: 광고주 접수 현황 -->
   <section class="page" id="p-d-slots">
     <div class="head"><div><h2>광고주 접수 현황</h2><p>광고주 캠페인을 대신 접수하고 진행 상황을 확인합니다.</p></div>
-      <div style="display:flex;gap:8px"><button class="btn pri" id="d-order-open" title="접수" aria-label="접수"><i data-lucide="clipboard-plus"></i>접수</button><button class="btn app-theme" type="button" title="블랙/화이트 전환" aria-label="블랙/화이트 전환"></button></div></div>
+      <div style="display:flex;gap:8px"><button class="btn pri" id="d-order-open" title="접수"><i data-lucide="clipboard-plus"></i>접수</button><button class="btn app-theme" type="button" title="블랙/화이트 전환" aria-label="블랙/화이트 전환"></button></div></div>
     <details class="guide" id="g-d-slots">
       <summary>이용 방법</summary>
       <ol>
@@ -492,7 +492,7 @@
   <!-- 총판: 통합 정산 내역 — 직접 접수 + 광고주 접수를 하이어에 낼 금액(총판 단가)으로 한 표에 -->
   <section class="page" id="p-int-settle">
     <div class="head"><div><h2>통합 정산 내역</h2><p>직접 접수 + 광고주 캠페인을 본사에 낼 금액(총판 단가)으로 합친 표입니다.</p></div>
-      <div style="display:flex;gap:8px"><button class="btn" id="int-xlsx" title="엑셀 받기" aria-label="엑셀 받기"><i data-lucide="download"></i>엑셀 받기</button><button class="btn app-theme" type="button" title="블랙/화이트 전환" aria-label="블랙/화이트 전환"></button></div></div>
+      <div style="display:flex;gap:8px"><button class="btn" id="int-xlsx" title="엑셀 받기"><i data-lucide="download"></i>엑셀 받기</button><button class="btn app-theme" type="button" title="블랙/화이트 전환" aria-label="블랙/화이트 전환"></button></div></div>
     <div class="summary" id="int-cards"></div>
     <div class="bar">
       <span style="color:var(--text2)">구분</span><select id="int-who"></select>
@@ -508,7 +508,7 @@
 
   <!-- 총판: 광고주 관리 -->
   <section class="page" id="p-d-users">
-    <div class="head"><div><h2>광고주 관리</h2><p>광고주 계정을 만들고 단가를 정합니다.</p></div><div style="display:flex;gap:8px"><button class="btn pri" id="du-add" title="광고주 추가" aria-label="광고주 추가"><i data-lucide="user-plus"></i>광고주 추가</button><button class="btn app-theme" type="button" title="블랙/화이트 전환" aria-label="블랙/화이트 전환"></button></div></div>
+    <div class="head"><div><h2>광고주 관리</h2><p>광고주 계정을 만들고 단가를 정합니다.</p></div><div style="display:flex;gap:8px"><button class="btn pri" id="du-add" title="광고주 추가"><i data-lucide="user-plus"></i>광고주 추가</button><button class="btn app-theme" type="button" title="블랙/화이트 전환" aria-label="블랙/화이트 전환"></button></div></div>
     <details class="guide" id="g-d-users">
       <summary>이용 방법</summary>
       <ol>
