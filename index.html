@@ -831,11 +831,12 @@ $('login-form').onsubmit = e => {
 };
 $('logout').onclick = () => signOut(auth);
 
+function stopDist() { if (distUnsub) { distUnsub(); distUnsub = null; SUBS = []; SUB_ISSUES = {}; SUB_SLOTS = {}; DIST_BILLS = {}; } }
 onAuthStateChanged(auth, user => {
   if (impPending && (impUid ? user?.uid !== impUid : !user?.uid.startsWith('shop_'))) return;  // 자동 로그인 중엔 예전 로그인·빈 상태를 그리지 않음
   impPending = null;
   unsubs.forEach(u => u()); unsubs = [];
-  if (distUnsub) { distUnsub(); distUnsub = null; SUBS = []; SUB_ISSUES = {}; SUB_SLOTS = {}; DIST_BILLS = {}; }
+  stopDist();
   ME = user && user.uid.startsWith('shop_') ? user.uid.slice(5) : null;
   document.body.classList.toggle('in', !!ME);
   document.documentElement.classList.remove('boot');
@@ -851,7 +852,7 @@ onAuthStateChanged(auth, user => {
     const isDist = USER.role === 'dist';
     $('dist-nav').style.display = $('own-label').style.display = isDist ? '' : 'none';
     if (isDist && !distUnsub) distUnsub = watchSubs(fail);
-    if (!isDist && distUnsub) { distUnsub(); distUnsub = null; SUBS = []; SUB_ISSUES = {}; SUB_SLOTS = {}; DIST_BILLS = {}; }
+    if (!isDist) stopDist();
   }, fail));
   unsubs.push(onValue(ref(db, `shop/issues/${ME}`), s => { ISSUES = Object.values(s.val() || {}); render(); }, fail));
   unsubs.push(onValue(ref(db, `shop/slots/${ME}`), s => { SLOTS = Object.values(s.val() || {}); render(); }, fail));
@@ -1097,19 +1098,22 @@ $('or-go').onclick = () => busy($('or-go'), async () => {
 
 
 /* ── 정산 내역 ── */
+// 정산 요약 카드 3장(VAT 포함) · 메뉴 미정산 배지 · 최신순 정렬 — 내 정산·통합 정산·광고주 정산 공용
+function sumCards(live) {
+  const sum = arr => arr.reduce((a, is) => a + billOf(is), 0);
+  return [['정산 금액 (VAT 포함)', Math.round(sum(live) * VAT), ''], ['입금 완료 (VAT 포함)', Math.round(sum(live.filter(is => is.paidAt)) * VAT), '#059669'], ['미입금 (VAT 포함)', Math.round(sum(live.filter(is => !is.paidAt)) * VAT), '#b45309']]
+    .map(([k, v, c]) => `<div class="card"><div class="k">${k}</div><div class="v" style="color:${c || 'inherit'}">${won(v)}<span style="font-size:13px;color:var(--muted);font-weight:400">원</span></div></div>`).join('');
+}
+function navBadge(id, n) { $(id).textContent = n; $(id).style.display = n ? '' : 'none'; }
+function byAtDesc(a, b) { return (b.at || '').localeCompare(a.at || '') || b.no - a.no; }
 let settleRows = [];
 function renderSettle() {
   const st = $('s-st').value, from = $('s-from').value, to = $('s-to').value;
   const live = ISSUES.filter(is => !is.revokedAt), unpaid = live.filter(is => !is.paidAt);
-  const sum = arr => arr.reduce((a, is) => a + billOf(is), 0);
-  $('st-cards').innerHTML = [
-    ['정산 금액 (VAT 포함)', Math.round(sum(live) * VAT), ''],
-    ['입금 완료 (VAT 포함)', Math.round(sum(live.filter(is => is.paidAt)) * VAT), '#059669'],
-    ['미입금 (VAT 포함)', Math.round(sum(unpaid) * VAT), '#b45309'],
-  ].map(([k, v, c]) => `<div class="card"><div class="k">${k}</div><div class="v" style="color:${c || 'inherit'}">${won(v)}<span style="font-size:13px;color:var(--muted);font-weight:400">원</span></div></div>`).join('');
-  const n = byBatch(unpaid).length; $('nav-unpaid').textContent = n; $('nav-unpaid').style.display = n ? '' : 'none';
+  $('st-cards').innerHTML = sumCards(live);
+  navBadge('nav-unpaid', byBatch(unpaid).length);
   settleRows = byBatch(ISSUES.filter(is => !is.revokedAt && (!from || is.at.slice(0, 10) >= from) && (!to || is.at.slice(0, 10) <= to))
-    .sort((a, b) => (b.at || '').localeCompare(a.at || '') || b.no - a.no)).filter(g => !st || (st === 'paid') === gPaid(g));
+    .sort(byAtDesc)).filter(g => !st || (st === 'paid') === gPaid(g));
   $('settle-rows').innerHTML = pageOf(settleRows, 'settle', renderSettle).map(g => `<tr><td>${md(g[0].at)}</td>${gCells(g)}</tr>`).join('') || '<tr><td colspan="8" style="height:120px;color:var(--muted)">정산 내역이 없습니다.</td></tr>';
 }
 ['s-st', 's-from', 's-to'].forEach(id => $(id).onchange = () => { PAGE.settle = 1; renderSettle(); });
@@ -1220,12 +1224,10 @@ function renderIntSettle() {
   if (USER.role !== 'dist') return;
   const who = $('int-who').value, st = $('int-st').value, from = $('int-from').value, to = $('int-to').value;
   const all = ISSUES.concat(subIssues().map(distView)).filter(is => !is.revokedAt), unpaid = all.filter(is => !is.paidAt);
-  const sum = arr => arr.reduce((a, is) => a + billOf(is), 0);
-  $('int-cards').innerHTML = [['정산 금액 (VAT 포함)', Math.round(sum(all) * VAT), ''], ['입금 완료 (VAT 포함)', Math.round(sum(all.filter(is => is.paidAt)) * VAT), '#059669'], ['미입금 (VAT 포함)', Math.round(sum(unpaid) * VAT), '#b45309']]
-    .map(([k, v, c]) => `<div class="card"><div class="k">${k}</div><div class="v" style="color:${c || 'inherit'}">${won(v)}<span style="font-size:13px;color:var(--muted);font-weight:400">원</span></div></div>`).join('');
-  const nInt = byBatch(unpaid).length; $('nav-int-unpaid').textContent = nInt; $('nav-int-unpaid').style.display = nInt ? '' : 'none';
+  $('int-cards').innerHTML = sumCards(all);
+  navBadge('nav-int-unpaid', byBatch(unpaid).length);
   intRows = byBatch(all.filter(is => (!who || (who === 'self' ? !is._sub : who === 'sub' ? !!is._sub : is._sub === who))
-    && (!from || is.at.slice(0, 10) >= from) && (!to || is.at.slice(0, 10) <= to)).sort((a, b) => (b.at || '').localeCompare(a.at || '') || b.no - a.no))
+    && (!from || is.at.slice(0, 10) >= from) && (!to || is.at.slice(0, 10) <= to)).sort(byAtDesc))
     .filter(g => !st || (st === 'paid') === gPaid(g));
   $('int-rows').innerHTML = pageOf(intRows, 'int', renderIntSettle).map(g => `<tr><td>${md(g[0].at)}</td><td>${g[0]._sub ? `<span style="color:var(--text2)">광고주</span> ${esc(subName(g[0]._sub))}` : '직접 접수'}</td>${gCells(g)}</tr>`).join('') || '<tr><td colspan="9" style="height:120px;color:var(--muted)">정산 내역이 없습니다.</td></tr>';
 }
@@ -1259,12 +1261,10 @@ $('dh-user').onchange = () => { PAGE.dh = 1; renderDHistory(); };
 /* 광고주 정산(광고주 → 총판, 광고주 단가) */
 function renderDSettle() {
   const all = subIssues(), live = all.filter(is => !is.revokedAt), unpaid = live.filter(is => !is.paidAt);
-  const sum = arr => arr.reduce((a, is) => a + billOf(is), 0);
-  $('dt-cards').innerHTML = [['정산 금액 (VAT 포함)', Math.round(sum(live) * VAT), ''], ['입금 완료 (VAT 포함)', Math.round(sum(live.filter(is => is.paidAt)) * VAT), '#059669'], ['미입금 (VAT 포함)', Math.round(sum(unpaid) * VAT), '#b45309']]
-    .map(([k, v, c]) => `<div class="card"><div class="k">${k}</div><div class="v" style="color:${c || 'inherit'}">${won(v)}<span style="font-size:13px;color:var(--muted);font-weight:400">원</span></div></div>`).join('');
-  const nD = byBatch(unpaid).length; $('nav-d-unpaid').textContent = nD; $('nav-d-unpaid').style.display = nD ? '' : 'none';
+  $('dt-cards').innerHTML = sumCards(live);
+  navBadge('nav-d-unpaid', byBatch(unpaid).length);
   const uid = $('dt-user').value, st = $('dt-st').value;
-  const rows = byBatch(all.filter(is => (!uid || is.userId === uid) && !is.revokedAt).sort((a, b) => (b.at || '').localeCompare(a.at || '') || b.no - a.no))
+  const rows = byBatch(all.filter(is => (!uid || is.userId === uid) && !is.revokedAt).sort(byAtDesc))
     .filter(g => !st || (st === 'paid') === gPaid(g));
   const picked = new Set([...document.querySelectorAll('.dt-cb:checked')].map(c => c.value));  // 실시간 갱신에도 체크 유지
   // 체크·버튼 값 = 광고주|발급번호,발급번호…(줄 하나 = 엑셀 한 번에 들어온 발급 건들)
