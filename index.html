@@ -60,6 +60,8 @@
   .btn-main:hover { background:#4fe8a9; transform:translateY(-1px); box-shadow:0 0 0 6px rgba(34,217,138,.15); }
   .login-box .remember { display:flex; align-items:center; gap:6px; font-size:.82rem; color:var(--mute); }
   .hero-left { width:fit-content; max-width:100%; }
+  .lb-links { display:flex; flex-wrap:wrap; justify-content:center; gap:4px 10px; width:100%; font-size:.86rem; color:var(--mute-2); }
+  .lb-links a { color:var(--green-t); font-weight:700; text-decoration:none; padding:6px 2px; } .lb-links a:hover { text-decoration:underline; }
   .hero-tasklist { display:flex; flex-wrap:wrap; justify-content:center; gap:28px 32px; border-top:1px solid var(--line); padding-top:26px; }
   .task-item { display:flex; align-items:baseline; gap:10px; }
   .task-num { font-family:ui-monospace,Consolas,monospace; font-size:.78rem; color:var(--green-t); font-weight:700; }
@@ -281,6 +283,7 @@
       <label class="remember"><input type="checkbox" id="lg-save"> 아이디 저장</label>
       <button class="btn-main" id="lg-btn">로그인</button>
     </form>
+    <div class="lb-links"><a href="/reference/">공개 레퍼런스 보기</a><span>·</span><a href="https://pf.kakao.com/_PxhmeX/chat" target="_blank" rel="noopener">계정이 없으신가요? 카톡 상담</a></div>
     </div>
   </div>
   <script>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>바구니 공개 레퍼런스</title>
+<meta name="description" content="바구니로 진행한 네이버 쇼핑 캠페인의 날짜별 순위 기록을 그대로 공개합니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css"/>
+<style>
+  :root { --bg:#0a0b09; --ink:#f4f6f2; --mute:#a9b2ac; --mute-2:#7c847e; --green:#22d98a; --line:rgba(244,246,242,.12); --surface:rgba(255,255,255,.045); }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:'Pretendard',sans-serif; word-break:keep-all; }
+  a { color:var(--green); }
+  .wrap { max-width:1200px; margin:0 auto; padding-left:clamp(20px,4vw,48px); padding-right:clamp(20px,4vw,48px); }
+  header { border-bottom:1px solid var(--line); }
+  nav { display:flex; flex-wrap:wrap; align-items:center; gap:8px 28px; padding-top:16px; padding-bottom:16px; }
+  .logo { display:flex; align-items:center; gap:8px; color:var(--ink); text-decoration:none; font-weight:800; font-size:20px; margin-right:auto; }
+  .logo small { font-size:12px; color:var(--mute); font-weight:700; letter-spacing:.08em; }
+  .nav-a { color:var(--ink); text-decoration:none; font-weight:700; font-size:15px; padding:12px 4px; }
+  .nav-a[aria-current] { color:var(--green); border-bottom:2px solid var(--green); }
+  .btn { display:inline-flex; align-items:center; min-height:44px; padding:0 18px; border-radius:9px; background:var(--green); color:#04150d; font-weight:800; font-size:14px; text-decoration:none; }
+  .btn:hover { background:#4fe8a9; }
+  .btn-line { background:transparent; color:var(--ink); border:1px solid rgba(244,246,242,.24); font-weight:700; }
+  .btn-line:hover { background:var(--surface); }
+  .hero { padding-top:72px; padding-bottom:40px; }
+  .eyebrow { margin:0; font-size:12px; font-weight:700; letter-spacing:.08em; color:var(--green); display:flex; align-items:center; gap:8px; }
+  .eyebrow::before { content:''; width:8px; height:8px; border-radius:50%; background:var(--green); box-shadow:0 0 8px 1px rgba(34,217,138,.7); }
+  h1 { margin:18px 0 20px; font-size:clamp(34px,5vw,60px); line-height:1.15; font-weight:800; letter-spacing:-.01em; }
+  h1 span { color:var(--green); }
+  .lead { margin:0; max-width:60ch; font-size:17px; line-height:1.8; color:var(--mute); }
+  .stats { display:flex; flex-wrap:wrap; gap:12px 28px; margin-top:28px; font-size:14px; color:var(--mute); }
+  .stats strong { color:var(--ink); }
+  .sort { font-size:13px; color:var(--mute-2); margin:0 0 22px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:18px; }
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:20px 22px 18px; display:flex; flex-direction:column; gap:12px; }
+  .card:hover { border-color:rgba(34,217,138,.55); }
+  .kw { font-size:17px; font-weight:800; }
+  .period { font-size:13px; color:var(--mute); }
+  .big { display:flex; align-items:baseline; gap:8px; font-family:ui-monospace,Consolas,monospace; }
+  .big .from { font-size:20px; font-weight:800; color:var(--mute); } .big .arr { color:var(--mute-2); }
+  .big .to { font-size:30px; font-weight:800; color:var(--green); } .big .up { margin-left:auto; font-size:14px; font-weight:800; color:var(--green); }
+  .days { display:flex; flex-wrap:wrap; gap:6px; }
+  .day { flex:1 0 44px; text-align:center; padding:8px 4px; border-radius:10px; background:rgba(244,246,242,.05); }
+  .day .d { font-size:11px; color:var(--mute); } .day .r { font-family:ui-monospace,Consolas,monospace; font-size:16px; font-weight:800; }
+  .chg { font-size:11px; font-weight:700; color:var(--mute-2); } .chg.u { color:var(--green); } .chg.dn { color:#f59e0b; }
+  .last { display:flex; align-items:center; gap:14px; padding:14px 18px; border-radius:14px; background:rgba(34,217,138,.14); border:1px solid rgba(34,217,138,.5); }
+  .last .d { font-size:13px; font-weight:700; color:var(--mute); margin-right:auto; }
+  .last .r { font-family:ui-monospace,Consolas,monospace; font-size:30px; font-weight:800; color:var(--green); }
+  .last .chg { font-size:14px; font-weight:800; }
+  .note { margin:18px 0 0; font-size:13px; line-height:1.7; color:var(--mute-2); }
+  .msg { padding:40px 0; color:var(--mute); font-size:15px; }
+  .feat { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:18px; }
+  .feat div { border:1px solid var(--line); border-radius:18px; padding:24px; }
+  .feat p { margin:0; } .feat .t { margin-bottom:8px; font-size:12px; font-weight:700; letter-spacing:.08em; color:var(--green); } .feat .v { font-size:22px; font-weight:800; }
+  .cta { background:rgba(6,8,6,.94); border:1px solid rgba(34,217,138,.32); border-radius:22px; padding:clamp(28px,4vw,48px); display:flex; flex-wrap:wrap; align-items:center; gap:24px; box-shadow:0 0 60px -28px rgba(34,217,138,.4); }
+  .cta h2 { margin:0 0 10px; font-size:clamp(24px,3vw,34px); font-weight:800; line-height:1.3; }
+  .cta p { margin:0; font-size:16px; line-height:1.7; color:var(--mute); }
+  .cta .btns { display:flex; flex-wrap:wrap; gap:12px; } .cta .btn { min-height:48px; padding:0 24px; font-size:16px; }
+  section { padding-bottom:56px; }
+  footer { border-top:1px solid var(--line); font-size:13px; color:var(--mute-2); }
+  footer .wrap { padding-top:24px; padding-bottom:24px; }
+</style>
+</head>
+<body>
+<header><nav class="wrap" aria-label="주 메뉴">
+  <a class="logo" href="/"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#22d98a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18l-2 11H5L3 9z"/><path d="M8 9l4-6 4 6"/></svg>바구니 <small>BAGUNI</small></a>
+  <a class="nav-a" href="/">접수</a>
+  <a class="nav-a" href="/reference/" aria-current="page">레퍼런스</a>
+  <a class="btn" href="https://pf.kakao.com/_PxhmeX/chat" target="_blank" rel="noopener">카톡 상담</a>
+</nav></header>
+
+<main>
+<div class="wrap hero">
+  <p class="eyebrow">PUBLIC REFERENCE · 4시간마다 자동 갱신</p>
+  <h1>캡처는 꾸밀 수 있습니다.<br><span>그래서 순위를 그대로 열어 둡니다.</span></h1>
+  <p class="lead">바구니로 진행한 캠페인의 순위 기록을 측정값 그대로 공개합니다. 광고주 보호를 위해 키워드 일부만 가립니다.</p>
+  <div class="stats"><span>공개 캠페인 <strong id="n">-</strong>개</span><span>마지막 갱신 <strong id="at">-</strong></span></div>
+</div>
+
+<section class="wrap">
+  <p class="sort">최근 진행 · 상승폭 큰 순</p>
+  <div class="grid" id="grid" aria-live="polite"><p class="msg">순위 기록을 불러오는 중입니다…</p></div>
+  <p class="note">※ 네이버 쇼핑 순위는 보는 사람·기기에 따라 다르게 보일 수 있습니다. 날짜별 순위는 그날 마지막으로 측정한 값입니다.</p>
+</section>
+
+<section class="wrap feat">
+  <div><p class="t">상품 유형</p><p class="v">단일 · 원부(가격비교) 모두 가능</p></div>
+  <div><p class="t">진행 방식</p><p class="v">리워드 · 유입 모두 가능</p></div>
+</section>
+
+<section class="wrap" style="padding-bottom:80px">
+  <div class="cta">
+    <div style="flex:1 1 380px"><h2>내 상품도 이 목록에 올려 보세요</h2><p>상품 링크와 키워드만 보내 주시면 현재 순위부터 확인해 드립니다.</p></div>
+    <div class="btns"><a class="btn" href="https://pf.kakao.com/_PxhmeX/chat" target="_blank" rel="noopener">카톡 상담하기</a><a class="btn btn-line" href="/">접수하러 가기 →</a></div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">© 바구니 BAGUNI · hireward.co.kr</div></footer>
+
+<script>
+// 공개 레퍼런스 = 서버(/shop-rank-sync)가 4시간마다 쓰는 shop_pub/ref (누구나 읽기, 로그인 없음)
+const REF_URL = 'https://higherad-b9d62-default-rtdb.asia-southeast1.firebasedatabase.app/shop_pub/ref.json';
+const SHOW_DAYS = 7;   // 카드에 보이는 날짜 칸 수(마지막 날 = 아래 큰 박스)
+
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function chg(prev, cur) {   // 순위 숫자는 작을수록 위
+  if (prev == null) return ['시작', ''];
+  const d = prev - cur;
+  return d > 0 ? ['▲' + d, 'u'] : d < 0 ? ['▼' + (-d), 'dn'] : ['-', ''];
+}
+
+function card(it) {
+  const days = it.days || [], n = days.length, from = days[0][1], to = days[n - 1][1];
+  const c = el('article', 'card');
+  c.append(el('div', 'kw', it.kw));
+  c.append(el('div', 'period', days[0][0].replace(' 시작', '') + ' ~ ' + days[n - 1][0] + ' · ' + n + '일 기록'));
+  const big = el('div', 'big');
+  big.append(el('span', 'from', from + '위'), el('span', 'arr', '→'), el('span', 'to', to + '위'), el('span', 'up', from > to ? '▲ ' + (from - to) : '유지'));
+  c.append(big);
+  const row = el('div', 'days'), start = Math.max(0, n - SHOW_DAYS);
+  for (let i = start; i < n - 1; i++) {
+    const [t, k] = chg(i ? days[i - 1][1] : null, days[i][1]), b = el('div', 'day');
+    b.append(el('div', 'd', days[i][0]), el('div', 'r', days[i][1] + '위'), el('div', 'chg ' + k, t));
+    row.append(b);
+  }
+  if (row.children.length) c.append(row);
+  const [t, k] = chg(n > 1 ? days[n - 2][1] : null, to), last = el('div', 'last');
+  last.append(el('div', 'd', days[n - 1][0] + ' 순위'), el('div', 'r', to + '위'), el('div', 'chg ' + k, t));
+  c.append(last);
+  return c;
+}
+
+function render(ref) {
+  const grid = document.getElementById('grid'), items = ((ref && ref.items) || []).filter(it => it.days && it.days.length);
+  document.getElementById('n').textContent = items.length;
+  if (ref && ref.at) {
+    const d = new Date(ref.at * 1000 + 9 * 3600e3);
+    document.getElementById('at').textContent = (d.getUTCMonth() + 1) + '/' + d.getUTCDate() + ' ' + String(d.getUTCHours()).padStart(2, '0') + ':' + String(d.getUTCMinutes()).padStart(2, '0');
+  }
+  grid.replaceChildren(...(items.length ? items.map(card) : [el('p', 'msg', '공개된 기록이 아직 없습니다.')]));
+}
+
+fetch(REF_URL, { cache: 'no-store' }).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(render)
+  .catch(e => { console.error('reference', e); document.getElementById('grid').replaceChildren(el('p', 'msg', '순위 기록을 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.')); });
+</script>
+</body>
+</html>
