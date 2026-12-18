@@ -139,7 +139,7 @@
       <p class="sm">카톡으로 상품 링크와 키워드를 남겨 주세요.</p>
     </div>
   </aside>
-  <aside class="event ev-violet" data-after="24" aria-labelledby="ev-h3">
+  <aside class="event ev-violet" data-after="30" aria-labelledby="ev-h3">
     <div class="tx">
       <p class="tag">네이버 쇼핑 순위 작업 바구니</p>
       <h2 id="ev-h3">안 보이는 상품은<br><em>없는 상품</em>과 같습니다</h2>
@@ -168,7 +168,7 @@
   show();
 })();
 
-// 공개 레퍼런스 = 서버(/shop-rank-sync)가 애드로그 순위체크로 만드는 shop_pub/ref (누구나 읽기, 로그인 없음)
+// 순위 기록 = 서버가 4시간마다 갱신(누구나 읽기, 로그인 없음)
 const REF_URL = 'https://higherad-b9d62-default-rtdb.asia-southeast1.firebasedatabase.app/shop_pub/ref.json';
 
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
