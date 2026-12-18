@@ -4,13 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>바구니 공개 레퍼런스</title>
+<meta name="robots" content="noindex">
 <meta name="description" content="네이버 쇼핑 캠페인의 날짜별 순위 기록을 그대로 공개합니다.">
-<script>try { if (localStorage.getItem('shop_login_theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}</script>  <!-- 바구니와 같은 선택, 기본 화이트 -->
+<script>if (self !== top) document.documentElement.classList.add('embed');   // 바구니 메뉴 안(iframe)
+try { if (localStorage.getItem('shop_login_theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}</script>  <!-- 바구니와 같은 선택, 기본 화이트 -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23a5b4fc'/%3E%3Cstop offset='.45' stop-color='%236366f1'/%3E%3Cstop offset='1' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cg transform='translate(4 4)' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 10 9 4M18.5 10 15 4'/%3E%3Cpath d='M3 10h18l-1.8 8.4a2 2 0 0 1-2 1.6H6.8a2 2 0 0 1-2-1.6z'/%3E%3Cpath d='M9.5 13.5v3M14.5 13.5v3'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css"/>
 <style>
   :root { --bg:#faf9f5; --ink:#14201a; --mute:#5b6b62; --mute-2:#66706a; --green:#0b7a50; --btn:#22d98a; --line:rgba(20,32,26,.12); --surface:#fff; --chip:rgba(20,32,26,.045); --down:#b45309; --edge:rgba(14,143,94,.35); --shadow:rgba(20,60,30,.25); }
   html[data-theme="dark"] { color-scheme:dark; --bg:#0a0b09; --ink:#f4f6f2; --mute:#a9b2ac; --mute-2:#8a938d; --green:#22d98a; --line:rgba(244,246,242,.14); --surface:#141613; --chip:rgba(244,246,242,.07); --down:#f59e0b; --edge:rgba(34,217,138,.45); --shadow:rgba(0,0,0,.6); }
+  html.embed { --bg:#f4f6fb; } html.embed[data-theme="dark"] { --bg:#0f1117; }   /* 바구니 화면 바탕색 */
+  html.embed header, html.embed footer { display:none; } html.embed .wrap { max-width:none; padding-left:0; padding-right:0; } html.embed .hero { padding-top:12px; }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--bg); color:var(--ink); font-family:'Pretendard',sans-serif; word-break:keep-all; }
   a { color:var(--green); }
@@ -66,6 +70,8 @@
   .ev-violet { background:#35246b; } .ev-violet .tag, .ev-violet h2 em, .ev-violet .x2 b { color:#c9b8ff; } .ev-violet .x2 { border-color:rgba(201,184,255,.5); }
   .ev-navy .bd, .ev-violet .bd, .ev-navy .x2, .ev-violet .x2 { color:#dfe4f2; } .ev-navy .sm, .ev-violet .sm { color:#b9c0d6; }
   .note { margin:18px 0 0; font-size:13px; line-height:1.7; color:var(--mute-2); }
+  .gate { padding-top:96px; padding-bottom:140px; } .gate h1 { font-size:clamp(28px,4vw,44px); } .gate .btn { margin-top:28px; }
+  [hidden] { display:none !important; }
   .msg { padding:40px 0; color:var(--mute); font-size:15px; }
   .feat { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:18px; }
   .feat div { border:1px solid var(--line); border-radius:18px; padding:24px; }
@@ -81,16 +87,18 @@
 </head>
 <body>
 <header><nav class="wrap" aria-label="주 메뉴">
-  <a class="logo" href="/"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 10 9 4M18.5 10 15 4"/><path d="M3 10h18l-1.8 8.4a2 2 0 0 1-2 1.6H6.8a2 2 0 0 1-2-1.6z"/><path d="M9.5 13.5v3M14.5 13.5v3"/></svg></span>바구니 <small>BAGUNI</small></a>
+  <a class="logo" href="/" target="_top"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 10 9 4M18.5 10 15 4"/><path d="M3 10h18l-1.8 8.4a2 2 0 0 1-2 1.6H6.8a2 2 0 0 1-2-1.6z"/><path d="M9.5 13.5v3M14.5 13.5v3"/></svg></span>바구니 <small>BAGUNI</small></a>
   <button type="button" class="theme" id="theme"></button>
   <div class="menu">
-  <a class="nav-a" href="/">접수</a>
+  <a class="nav-a" href="/" target="_top">접수</a>
   <a class="nav-a" href="/reference/" aria-current="page">레퍼런스</a>
   <a class="btn" href="https://pf.kakao.com/_PxhmeX/chat" target="_blank" rel="noopener">카톡 상담</a>
   </div>
 </nav></header>
 
-<main>
+<div class="wrap gate" id="gate" hidden><h1>준비 중인 페이지입니다</h1><p class="lead">곧 공개할 예정입니다.</p><a class="btn" href="/" target="_top">바구니로 가기</a></div>
+
+<main hidden>
 <div class="wrap hero">
   <h1>캡처는 꾸밀 수 있습니다.<br><span>그래서 순위를 그대로 열어 둡니다.</span></h1>
   <p class="lead">네이버 쇼핑 캠페인의 순위 기록을 측정값 그대로 공개합니다.<br>광고주 보호를 위해 키워드는 첫 글자만 보여 드립니다.</p>
@@ -110,7 +118,7 @@
 <section class="wrap" style="padding-bottom:80px">
   <div class="cta">
     <div style="flex:1 1 380px"><h2>내 상품도 이 목록에 올려 보세요</h2><p>상품 링크와 키워드만 보내 주시면 현재 순위부터 확인해 드립니다.</p></div>
-    <div class="btns"><a class="btn" href="https://pf.kakao.com/_PxhmeX/chat" target="_blank" rel="noopener">카톡 상담하기</a><a class="btn btn-line" href="/">접수하러 가기 →</a></div>
+    <div class="btns"><a class="btn" href="https://pf.kakao.com/_PxhmeX/chat" target="_blank" rel="noopener">카톡 상담하기</a><a class="btn btn-line" href="/" target="_top">접수하러 가기 →</a></div>
   </div>
 </section>
 <!-- 카드 사이 배너 — data-after = 카드 몇 개 뒤(6의 배수라야 3·2·1열 모두 줄이 맞음) -->
@@ -166,9 +174,14 @@
     show();
   };
   show();
+  addEventListener('storage', e => {   // 다른 탭·메뉴 바깥(바구니 테마 버튼)에서 바꾼 것
+    if (e.key !== 'shop_login_theme') return;
+    if (e.newValue === 'dark') root.dataset.theme = 'dark'; else delete root.dataset.theme;
+    show();
+  });
 })();
 
-// 순위 기록 = 서버가 4시간마다 갱신(누구나 읽기, 로그인 없음)
+// 순위 기록 = 서버가 4시간마다 갱신
 const REF_URL = 'https://higherad-b9d62-default-rtdb.asia-southeast1.firebasedatabase.app/shop_pub/ref.json';
 
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -210,9 +223,31 @@ function render(ref) {
   for (const b of [...document.querySelectorAll('#banners > [data-after]')].reverse()) if (n >= +b.dataset.after) cards.splice(+b.dataset.after, 0, b);   // 뒤에서부터 넣어야 자리가 안 밀림
   grid.replaceChildren(...(cards.length ? cards : [el('p', 'msg', '공개된 기록이 아직 없습니다.')]));
 }
-
-fetch(REF_URL, { cache: 'no-store' }).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(render)
-  .catch(e => { console.error('reference', e); document.getElementById('grid').replaceChildren(el('p', 'msg', '순위 기록을 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.')); });
+</script>
+<script type="module">
+// 오픈 전 = 정해진 계정만(데이터도 RTDB 규칙 shop_pub이 막음). 전체 공개 = 규칙 .read true + 이 확인·#gate 제거 + noindex 제거
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.10.0/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.10.0/firebase-auth.js";
+const auth = getAuth(initializeApp({   // 바구니(index.html)와 같은 앱 = 로그인 공유
+  apiKey: "AIzaSyAF-Rn7tzIjQeyUDJKnvKTRNccsXUVsIjo",
+  authDomain: "higherad-b9d62.firebaseapp.com",
+  projectId: "higherad-b9d62",
+  appId: "1:938928195180:web:8209b1e02a8caabe643a49",
+}));
+const main = document.querySelector('main'), gate = document.getElementById('gate');
+onAuthStateChanged(auth, async user => {
+  const ok = user?.uid === 'shop_higherad';
+  main.hidden = !ok; gate.hidden = ok;
+  if (!ok) return;
+  try {
+    const r = await fetch(REF_URL + '?auth=' + await user.getIdToken(), { cache: 'no-store' });
+    if (!r.ok) throw r.status;
+    render(await r.json());
+  } catch (e) {
+    console.error('reference', e);
+    document.getElementById('grid').replaceChildren(el('p', 'msg', '순위 기록을 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.'));
+  }
+});
 </script>
 </body>
 </html>
