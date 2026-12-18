@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>바구니 공개 레퍼런스</title>
-<meta name="description" content="바구니로 진행한 네이버 쇼핑 캠페인의 날짜별 순위 기록을 그대로 공개합니다.">
+<meta name="description" content="네이버 쇼핑 캠페인의 날짜별 순위 기록을 그대로 공개합니다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css"/>
 <style>
-  :root { --bg:#0a0b09; --ink:#f4f6f2; --mute:#a9b2ac; --mute-2:#7c847e; --green:#22d98a; --line:rgba(244,246,242,.12); --surface:rgba(255,255,255,.045); }
+  :root { --bg:#faf9f5; --ink:#14201a; --mute:#5b6b62; --mute-2:#66706a; --green:#0b7a50; --btn:#22d98a; --line:rgba(20,32,26,.12); --surface:#fff; }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--bg); color:var(--ink); font-family:'Pretendard',sans-serif; word-break:keep-all; }
   a { color:var(--green); }
@@ -18,9 +18,9 @@
   .logo small { font-size:12px; color:var(--mute); font-weight:700; letter-spacing:.08em; }
   .nav-a { color:var(--ink); text-decoration:none; font-weight:700; font-size:15px; padding:12px 4px; }
   .nav-a[aria-current] { color:var(--green); border-bottom:2px solid var(--green); }
-  .btn { display:inline-flex; align-items:center; min-height:44px; padding:0 18px; border-radius:9px; background:var(--green); color:#04150d; font-weight:800; font-size:14px; text-decoration:none; }
+  .btn { display:inline-flex; align-items:center; min-height:44px; padding:0 18px; border-radius:9px; background:var(--btn); color:#04150d; font-weight:800; font-size:14px; text-decoration:none; }
   .btn:hover { background:#4fe8a9; }
-  .btn-line { background:transparent; color:var(--ink); border:1px solid rgba(244,246,242,.24); font-weight:700; }
+  .btn-line { background:transparent; color:var(--ink); border:1px solid rgba(20,32,26,.24); font-weight:700; }
   .btn-line:hover { background:var(--surface); }
   .hero { padding-top:72px; padding-bottom:40px; }
   .eyebrow { margin:0; font-size:12px; font-weight:700; letter-spacing:.08em; color:var(--green); display:flex; align-items:center; gap:8px; }
@@ -33,26 +33,35 @@
   .sort { font-size:13px; color:var(--mute-2); margin:0 0 22px; }
   .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:18px; }
   .card { background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:20px 22px 18px; display:flex; flex-direction:column; gap:12px; }
-  .card:hover { border-color:rgba(34,217,138,.55); }
+  .card:hover { border-color:rgba(14,143,94,.5); }
   .kw { font-size:17px; font-weight:800; }
   .period { font-size:13px; color:var(--mute); }
   .big { display:flex; align-items:baseline; gap:8px; font-family:ui-monospace,Consolas,monospace; }
   .big .from { font-size:20px; font-weight:800; color:var(--mute); } .big .arr { color:var(--mute-2); }
   .big .to { font-size:30px; font-weight:800; color:var(--green); } .big .up { margin-left:auto; font-size:14px; font-weight:800; color:var(--green); }
   .days { display:flex; flex-wrap:wrap; gap:6px; }
-  .day { flex:1 0 44px; text-align:center; padding:8px 4px; border-radius:10px; background:rgba(244,246,242,.05); }
+  .day { flex:1 0 44px; text-align:center; padding:8px 4px; border-radius:10px; background:rgba(20,32,26,.045); }
   .day .d { font-size:11px; color:var(--mute); } .day .r { font-family:ui-monospace,Consolas,monospace; font-size:16px; font-weight:800; }
-  .chg { font-size:11px; font-weight:700; color:var(--mute-2); } .chg.u { color:var(--green); } .chg.dn { color:#f59e0b; }
-  .last { display:flex; align-items:center; gap:14px; padding:14px 18px; border-radius:14px; background:rgba(34,217,138,.14); border:1px solid rgba(34,217,138,.5); }
+  .chg { font-size:11px; font-weight:700; color:var(--mute-2); } .chg.u { color:var(--green); } .chg.dn { color:#b45309; }
+  .last { display:flex; align-items:center; gap:14px; padding:14px 18px; border-radius:14px; background:rgba(34,217,138,.12); border:1px solid rgba(14,143,94,.35); }
   .last .d { font-size:13px; font-weight:700; color:var(--mute); margin-right:auto; }
   .last .r { font-family:ui-monospace,Consolas,monospace; font-size:30px; font-weight:800; color:var(--green); }
   .last .chg { font-size:14px; font-weight:800; }
+  .event { grid-column:1 / -1; display:flex; flex-wrap:wrap; align-items:center; gap:24px 48px; margin:10px 0; padding:clamp(28px,4vw,48px); border-radius:22px; background:#0f3d2b; color:#fff; }
+  .event .tx { flex:1 1 400px; } .event p { margin:0; }
+  .event .tag { font-size:13px; font-weight:800; letter-spacing:.06em; color:#22d98a; }
+  .event h2 { margin:10px 0 14px; font-size:clamp(26px,3.4vw,40px); font-weight:800; line-height:1.3; } .event h2 em { font-style:normal; color:#22d98a; }
+  .event .bd { font-size:16px; line-height:1.75; color:#d5e5dc; }
+  .event .offer { flex:0 1 360px; display:flex; flex-direction:column; gap:14px; text-align:center; }
+  .event .x2 { padding:20px 16px; border:1px solid rgba(34,217,138,.5); border-radius:16px; font-size:17px; font-weight:700; color:#d5e5dc; }
+  .event .x2 b { display:block; margin-top:4px; font-size:clamp(28px,3vw,36px); font-weight:800; color:#22d98a; }
+  .event .btn { justify-content:center; min-height:52px; font-size:16px; } .event .sm { font-size:13px; line-height:1.6; color:#a9c4b6; }
   .note { margin:18px 0 0; font-size:13px; line-height:1.7; color:var(--mute-2); }
   .msg { padding:40px 0; color:var(--mute); font-size:15px; }
   .feat { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:18px; }
   .feat div { border:1px solid var(--line); border-radius:18px; padding:24px; }
   .feat p { margin:0; } .feat .t { margin-bottom:8px; font-size:12px; font-weight:700; letter-spacing:.08em; color:var(--green); } .feat .v { font-size:22px; font-weight:800; }
-  .cta { background:rgba(6,8,6,.94); border:1px solid rgba(34,217,138,.32); border-radius:22px; padding:clamp(28px,4vw,48px); display:flex; flex-wrap:wrap; align-items:center; gap:24px; box-shadow:0 0 60px -28px rgba(34,217,138,.4); }
+  .cta { background:#fff; border:1px solid rgba(14,143,94,.3); border-radius:22px; padding:clamp(28px,4vw,48px); display:flex; flex-wrap:wrap; align-items:center; gap:24px; box-shadow:0 24px 60px -28px rgba(20,60,30,.25); }
   .cta h2 { margin:0 0 10px; font-size:clamp(24px,3vw,34px); font-weight:800; line-height:1.3; }
   .cta p { margin:0; font-size:16px; line-height:1.7; color:var(--mute); }
   .cta .btns { display:flex; flex-wrap:wrap; gap:12px; } .cta .btn { min-height:48px; padding:0 24px; font-size:16px; }
@@ -63,7 +72,7 @@
 </head>
 <body>
 <header><nav class="wrap" aria-label="주 메뉴">
-  <a class="logo" href="/"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#22d98a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18l-2 11H5L3 9z"/><path d="M8 9l4-6 4 6"/></svg>바구니 <small>BAGUNI</small></a>
+  <a class="logo" href="/"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0b7a50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18l-2 11H5L3 9z"/><path d="M8 9l4-6 4 6"/></svg>바구니 <small>BAGUNI</small></a>
   <a class="nav-a" href="/">접수</a>
   <a class="nav-a" href="/reference/" aria-current="page">레퍼런스</a>
   <a class="btn" href="https://pf.kakao.com/_PxhmeX/chat" target="_blank" rel="noopener">카톡 상담</a>
@@ -73,14 +82,26 @@
 <div class="wrap hero">
   <p class="eyebrow">PUBLIC REFERENCE · 4시간마다 자동 갱신</p>
   <h1>캡처는 꾸밀 수 있습니다.<br><span>그래서 순위를 그대로 열어 둡니다.</span></h1>
-  <p class="lead">바구니로 진행한 캠페인의 순위 기록을 측정값 그대로 공개합니다. 광고주 보호를 위해 키워드 일부만 가립니다.</p>
-  <div class="stats"><span>공개 캠페인 <strong id="n">-</strong>개</span><span>마지막 갱신 <strong id="at">-</strong></span></div>
+  <p class="lead">네이버 쇼핑 캠페인의 순위 기록을 측정값 그대로 공개합니다.<br>광고주 보호를 위해 키워드는 첫 글자만 보여 드립니다.</p>
+  <div class="stats"><span>캠페인 <strong id="n">-</strong>개</span><span>마지막 갱신 <strong id="at">-</strong></span></div>
 </div>
 
 <section class="wrap">
-  <p class="sort">최근 진행 · 상승폭 큰 순</p>
+  <p class="sort">최근 10일 동안 5계단 이상 오른 캠페인 · 상승폭 큰 순</p>
   <div class="grid" id="grid" aria-live="polite"><p class="msg">순위 기록을 불러오는 중입니다…</p></div>
-  <p class="note">※ 네이버 쇼핑 순위는 보는 사람·기기에 따라 다르게 보일 수 있습니다. 날짜별 순위는 그날 마지막으로 측정한 값입니다.</p>
+  <aside class="event" id="event" aria-labelledby="ev-h">
+    <div class="tx">
+      <p class="tag">바구니 첫 접수 이벤트</p>
+      <h2 id="ev-h">첫 접수라면<br><em>유입을 2배로</em> 드립니다</h2>
+      <p class="bd">오르다 멈춘 상품도, 이제 막 등록한 신상품도 좋습니다.<br>남의 순위만 보지 말고, 내 상품으로 직접 확인해 보세요.</p>
+    </div>
+    <div class="offer">
+      <p class="x2">700유입 →<b>1,400유입</b>금액은 그대로</p>
+      <a class="btn" href="https://pf.kakao.com/_PxhmeX/chat" target="_blank" rel="noopener">이벤트 신청하기</a>
+      <p class="sm">카톡으로 “첫 접수 이벤트”라고 남겨 주세요.<br>1개(7일) 기준 · 바구니 첫 접수 고객 대상</p>
+    </div>
+  </aside>
+  <p class="note">※ 네이버 쇼핑 순위는 보는 사람·기기에 따라 다르게 보일 수 있습니다. 순위를 재지 못한 날은 건너뜁니다.</p>
 </section>
 
 <section class="wrap feat">
@@ -98,7 +119,7 @@
 <footer><div class="wrap">© 바구니 BAGUNI · hireward.co.kr</div></footer>
 
 <script>
-// 공개 레퍼런스 = 서버(/shop-rank-sync)가 4시간마다 쓰는 shop_pub/ref (누구나 읽기, 로그인 없음)
+// 공개 레퍼런스 = 서버(/shop-rank-sync)가 애드로그 순위체크로 만드는 shop_pub/ref (누구나 읽기, 로그인 없음)
 const REF_URL = 'https://higherad-b9d62-default-rtdb.asia-southeast1.firebasedatabase.app/shop_pub/ref.json';
 const SHOW_DAYS = 7;   // 카드에 보이는 날짜 칸 수(마지막 날 = 아래 큰 박스)
 
@@ -137,7 +158,9 @@ function render(ref) {
     const d = new Date(ref.at * 1000 + 9 * 3600e3);
     document.getElementById('at').textContent = (d.getUTCMonth() + 1) + '/' + d.getUTCDate() + ' ' + String(d.getUTCHours()).padStart(2, '0') + ':' + String(d.getUTCMinutes()).padStart(2, '0');
   }
-  grid.replaceChildren(...(items.length ? items.map(card) : [el('p', 'msg', '공개된 기록이 아직 없습니다.')]));
+  const cards = items.map(card);
+  if (cards.length) cards.splice(6, 0, document.getElementById('event'));   // 이벤트 = 카드 6개(3·2·1열 모두 줄이 맞음) 뒤
+  grid.replaceChildren(...(cards.length ? cards : [el('p', 'msg', '공개된 기록이 아직 없습니다.')]));
 }
 
 fetch(REF_URL, { cache: 'no-store' }).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(render)

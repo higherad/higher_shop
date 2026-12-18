@@ -60,7 +60,7 @@
   .btn-main:hover { background:#4fe8a9; transform:translateY(-1px); box-shadow:0 0 0 6px rgba(34,217,138,.15); }
   .login-box .remember { display:flex; align-items:center; gap:6px; font-size:.82rem; color:var(--mute); }
   .hero-left { width:fit-content; max-width:100%; }
-  .lb-links { display:flex; flex-wrap:wrap; justify-content:center; gap:4px 10px; width:100%; font-size:.86rem; color:var(--mute-2); }
+  .lb-links { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:4px 10px; width:100%; font-size:.86rem; color:var(--mute-2); }
   .lb-links a { color:var(--green-t); font-weight:700; text-decoration:none; padding:6px 2px; } .lb-links a:hover { text-decoration:underline; }
   .hero-tasklist { display:flex; flex-wrap:wrap; justify-content:center; gap:28px 32px; border-top:1px solid var(--line); padding-top:26px; }
   .task-item { display:flex; align-items:baseline; gap:10px; }
@@ -248,7 +248,7 @@
 <body>
 
 <!-- 로그인 -->
-<div id="login">
+<div id="login" data-theme="light">
   <div class="hero-spot" id="hero-spot"></div>
   <div class="hero-wrap">
     <div class="hero-left">
@@ -275,7 +275,7 @@
 
     <div class="login-col">
     <form class="login-box" id="login-form">
-      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="화이트로 보기" title="화이트로 보기">☀️</button>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="블랙으로 보기" title="블랙으로 보기">🌙</button>
       <div class="lb-title">로그인</div>
       <div class="lb-sub">발급받은 계정으로 로그인해 주세요.</div>
       <label class="lb" for="lg-id">아이디</label><input id="lg-id" type="text" placeholder="아이디를 입력하세요" autocomplete="username">
@@ -322,8 +322,8 @@
   // 화이트/블랙 전환 — 선택은 브라우저에 기억
   (() => {
     const box = document.getElementById('login'), btn = document.getElementById('theme-toggle');
-    // 로그인 화면은 기본 블랙, 접수 화면은 기본 화이트 — 한 번 고르면 둘 다 그 색
-    const apply = t => { box.toggleAttribute('data-theme', false); if (t === 'light') box.setAttribute('data-theme', 'light'); document.documentElement.toggleAttribute('data-theme', false); if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); const label = t === 'light' ? '블랙으로 보기' : '화이트로 보기'; btn.textContent = t === 'light' ? '🌙' : '☀️'; btn.title = label; btn.setAttribute('aria-label', label); };
+    // 로그인·접수 화면 모두 기본 화이트 — 블랙은 사용자가 고른 브라우저만
+    const apply = t => { t = t === 'dark' ? 'dark' : 'light'; box.toggleAttribute('data-theme', false); if (t === 'light') box.setAttribute('data-theme', 'light'); document.documentElement.toggleAttribute('data-theme', false); if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); const label = t === 'light' ? '블랙으로 보기' : '화이트로 보기'; btn.textContent = t === 'light' ? '🌙' : '☀️'; btn.title = label; btn.setAttribute('aria-label', label); };
     try { apply(localStorage.getItem('shop_login_theme')); } catch (e) {}
     const set = t => { apply(t); try { localStorage.setItem('shop_login_theme', t); } catch (e) {} };
     btn.onclick = () => set(box.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
