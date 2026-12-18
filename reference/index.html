@@ -43,15 +43,14 @@
   .card { background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:20px 22px 18px; display:flex; flex-direction:column; gap:12px; }
   .card:hover { border-color:var(--green); }
   .kw { font-size:17px; font-weight:800; }
-  .period { font-size:13px; color:var(--mute); }
   .big { display:flex; align-items:baseline; gap:8px; font-family:ui-monospace,Consolas,monospace; }
   .big .from { font-size:20px; font-weight:800; color:var(--mute); } .big .arr { color:var(--mute-2); }
-  .big .to { font-size:30px; font-weight:800; color:var(--green); } .big .up { margin-left:auto; font-size:14px; font-weight:800; color:var(--green); }
-  .days { display:flex; flex-wrap:wrap; gap:6px; }
-  .day { flex:1 0 44px; text-align:center; padding:8px 4px; border-radius:10px; background:var(--chip); }
+  .big .to { font-size:30px; font-weight:800; color:var(--green); }
+  .days { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:6px; }
+  .day { text-align:center; padding:8px 4px; border-radius:10px; background:var(--chip); }
   .day .d { font-size:11px; color:var(--mute); } .day .r { font-family:ui-monospace,Consolas,monospace; font-size:16px; font-weight:800; }
   .chg { font-size:11px; font-weight:700; color:var(--mute-2); } .chg.u { color:var(--green); } .chg.dn { color:var(--down); }
-  .last { display:flex; align-items:center; gap:14px; padding:14px 18px; border-radius:14px; background:rgba(34,217,138,.12); border:1px solid var(--edge); }
+  .last { margin-top:auto; display:flex; align-items:center; gap:14px; padding:14px 18px; border-radius:14px; background:rgba(34,217,138,.12); border:1px solid var(--edge); }
   .last .d { font-size:13px; font-weight:700; color:var(--mute); margin-right:auto; }
   .last .r { font-family:ui-monospace,Consolas,monospace; font-size:30px; font-weight:800; color:var(--green); }
   .last .chg { font-size:14px; font-weight:800; }
@@ -100,7 +99,7 @@
 </div>
 
 <section class="wrap">
-  <p class="sort">최근 10일 동안 5계단 이상 오른 캠페인 · 상승폭 큰 순</p>
+  <p class="sort">최근 10일 동안 계속 오르거나 5위 안을 지킨 캠페인</p>
   <div class="grid" id="grid" aria-live="polite"><p class="msg">순위 기록을 불러오는 중입니다…</p></div>
   <p class="note">※ 네이버 쇼핑 순위는 보는 사람·기기에 따라 다르게 보일 수 있습니다. 순위를 재지 못한 날은 건너뜁니다.</p>
 </section>
@@ -173,7 +172,6 @@
 
 // 공개 레퍼런스 = 서버(/shop-rank-sync)가 애드로그 순위체크로 만드는 shop_pub/ref (누구나 읽기, 로그인 없음)
 const REF_URL = 'https://higherad-b9d62-default-rtdb.asia-southeast1.firebasedatabase.app/shop_pub/ref.json';
-const SHOW_DAYS = 7;   // 카드에 보이는 날짜 칸 수(마지막 날 = 아래 큰 박스)
 
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 function chg(prev, cur) {   // 순위 숫자는 작을수록 위
@@ -186,19 +184,19 @@ function card(it) {
   const days = it.days || [], n = days.length, from = days[0][1], to = days[n - 1][1];
   const c = el('article', 'card');
   c.append(el('div', 'kw', it.kw));
-  c.append(el('div', 'period', days[0][0].replace(' 시작', '') + ' ~ ' + days[n - 1][0] + ' · ' + n + '일 기록'));
   const big = el('div', 'big');
-  big.append(el('span', 'from', from + '위'), el('span', 'arr', '→'), el('span', 'to', to + '위'), el('span', 'up', from > to ? '▲ ' + (from - to) : '유지'));
+  if (it.top) big.append(el('span', 'to', '5위 안 유지'));
+  else big.append(el('span', 'from', from + '위'), el('span', 'arr', '→'), el('span', 'to', to + '위'));
   c.append(big);
-  const row = el('div', 'days'), start = Math.max(0, n - SHOW_DAYS);
-  for (let i = start; i < n - 1; i++) {
-    const [t, k] = chg(i ? days[i - 1][1] : null, days[i][1]), b = el('div', 'day');
-    b.append(el('div', 'd', days[i][0]), el('div', 'r', days[i][1] + '위'), el('div', 'chg ' + k, t));
+  const row = el('div', 'days');
+  days.forEach(([d, r], i) => {
+    const [t, k] = chg(i ? days[i - 1][1] : null, r), b = el('div', 'day');
+    b.append(el('div', 'd', d), el('div', 'r', r + '위'), el('div', 'chg ' + k, t));
     row.append(b);
-  }
-  if (row.children.length) c.append(row);
-  const [t, k] = chg(n > 1 ? days[n - 2][1] : null, to), last = el('div', 'last');
-  last.append(el('div', 'd', days[n - 1][0] + ' 순위'), el('div', 'r', to + '위'), el('div', 'chg ' + k, t));
+  });
+  c.append(row);
+  const last = el('div', 'last');
+  last.append(el('div', 'd', days[n - 1][0] + ' 순위'), el('div', 'r', to + '위'), el('div', 'chg u', it.top ? n + '번 측정 모두 5위 안' : '▲' + (from - to)));
   c.append(last);
   return c;
 }
