@@ -1382,8 +1382,8 @@ document.querySelectorAll('.nav').forEach(n => n.onclick = () => {
   document.querySelectorAll('.nav').forEach(x => x.classList.toggle('active', x === n));
   document.querySelectorAll('.page').forEach(p => p.classList.toggle('show', p.id === 'p-' + n.dataset.p));
 });
-// 레퍼런스 = 메뉴를 열 때 불러오고, 안쪽 길이에 맞춰 늘림(스크롤은 바깥 하나만)
-$('nav-ref').addEventListener('click', () => { if (!$('ref-frame').src) $('ref-frame').src = '/reference/'; });
+// 레퍼런스 = 메뉴를 열 때마다 새로 불러오고(?v= — GitHub Pages 캐시 10분 피함), 안쪽 길이에 맞춰 늘림(스크롤은 바깥 하나만)
+$('nav-ref').addEventListener('click', () => { $('ref-frame').src = '/reference/?v=' + Date.now(); });
 $('ref-frame').onload = () => { const b = $('ref-frame').contentDocument?.body; if (b) new ResizeObserver(() => { if (b.offsetHeight) $('ref-frame').style.height = b.offsetHeight + 'px'; }).observe(b); };
 setInterval(render, 60e3);  // 자정이 지나면 종료 상태 갱신
 lucide.createIcons();
