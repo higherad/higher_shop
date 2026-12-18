@@ -194,7 +194,7 @@ function card(it) {
   });
   c.append(row);
   const last = el('div', 'last');
-  last.append(el('div', 'd', days[n - 1][0] + ' 순위'), el('div', 'r', to + '위'), el('div', 'chg u', it.top ? n + '번 측정 모두 5위 안' : '▲' + (from - to)));
+  last.append(el('div', 'd', days[n - 1][0] + ' 순위'), el('div', 'r', to + '위'), el('div', 'chg ' + (to > from ? 'dn' : 'u'), it.top ? n + '번 측정 모두 5위 안' : to < from ? '▲' + (from - to) : to > from ? '▼' + (to - from) : '유지'));
   c.append(last);
   return c;
 }
