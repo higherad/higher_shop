@@ -83,7 +83,7 @@
   <p class="eyebrow">PUBLIC REFERENCE · 4시간마다 자동 갱신</p>
   <h1>캡처는 꾸밀 수 있습니다.<br><span>그래서 순위를 그대로 열어 둡니다.</span></h1>
   <p class="lead">네이버 쇼핑 캠페인의 순위 기록을 측정값 그대로 공개합니다.<br>광고주 보호를 위해 키워드는 첫 글자만 보여 드립니다.</p>
-  <div class="stats"><span>캠페인 <strong id="n">-</strong>개</span><span>마지막 갱신 <strong id="at">-</strong></span></div>
+  <div class="stats"><span>마지막 갱신 <strong id="at">-</strong></span></div>
 </div>
 
 <section class="wrap">
@@ -153,7 +153,6 @@ function card(it) {
 
 function render(ref) {
   const grid = document.getElementById('grid'), items = ((ref && ref.items) || []).filter(it => it.days && it.days.length);
-  document.getElementById('n').textContent = items.length;
   if (ref && ref.at) {
     const d = new Date(ref.at * 1000 + 9 * 3600e3);
     document.getElementById('at').textContent = (d.getUTCMonth() + 1) + '/' + d.getUTCDate() + ' ' + String(d.getUTCHours()).padStart(2, '0') + ':' + String(d.getUTCMinutes()).padStart(2, '0');
