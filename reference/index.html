@@ -42,13 +42,10 @@ try { if (localStorage.getItem('shop_login_theme') === 'dark') document.document
   .lead { margin:0; max-width:60ch; font-size:17px; line-height:1.8; color:var(--mute); }
   .stats { display:flex; flex-wrap:wrap; gap:12px 28px; margin-top:28px; font-size:14px; color:var(--mute); }
   .stats strong { color:var(--ink); }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:18px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, max(300px, calc((100% - 72px) / 5))), 1fr)); gap:18px; }   /* 한 줄 최대 5개 */
   .card { background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:20px 22px 18px; display:flex; flex-direction:column; gap:12px; }
   .card:hover { border-color:var(--green); }
   .kw { font-size:17px; font-weight:800; }
-  .big { display:flex; align-items:baseline; gap:8px; font-family:ui-monospace,Consolas,monospace; }
-  .big .from { font-size:20px; font-weight:800; color:var(--mute); } .big .arr { color:var(--mute-2); }
-  .big .to { font-size:30px; font-weight:800; color:var(--green); }
   .days { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:6px; }
   .day { text-align:center; padding:8px 4px; border-radius:10px; background:var(--chip); }
   .day .d { font-size:11px; color:var(--mute); } .day .r { font-family:ui-monospace,Consolas,monospace; font-size:16px; font-weight:800; }
@@ -73,9 +70,6 @@ try { if (localStorage.getItem('shop_login_theme') === 'dark') document.document
   .gate { padding-top:96px; padding-bottom:140px; } .gate h1 { font-size:clamp(28px,4vw,44px); } .gate .btn { margin-top:28px; }
   [hidden] { display:none !important; }
   .msg { padding:40px 0; color:var(--mute); font-size:15px; }
-  .feat { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:18px; }
-  .feat div { border:1px solid var(--line); border-radius:18px; padding:24px; }
-  .feat p { margin:0; } .feat .t { margin-bottom:8px; font-size:12px; font-weight:700; letter-spacing:.08em; color:var(--green); } .feat .v { font-size:22px; font-weight:800; }
   .cta { background:var(--surface); border:1px solid var(--edge); border-radius:22px; padding:clamp(28px,4vw,48px); display:flex; flex-wrap:wrap; align-items:center; gap:24px; box-shadow:0 24px 60px -28px var(--shadow); }
   .cta h2 { margin:0 0 10px; font-size:clamp(24px,3vw,34px); font-weight:800; line-height:1.3; }
   .cta p { margin:0; font-size:16px; line-height:1.7; color:var(--mute); }
@@ -110,20 +104,15 @@ try { if (localStorage.getItem('shop_login_theme') === 'dark') document.document
   <p class="note">※ 네이버 쇼핑 순위는 보는 사람·기기에 따라 다르게 보일 수 있습니다. 순위를 재지 못한 날은 건너뜁니다.</p>
 </section>
 
-<section class="wrap feat">
-  <div><p class="t">상품 유형</p><p class="v">단일 · 원부(가격비교) 모두 가능</p></div>
-  <div><p class="t">진행 방식</p><p class="v">리워드 · 유입 모두 가능</p></div>
-</section>
-
 <section class="wrap" style="padding-bottom:80px">
   <div class="cta">
     <div style="flex:1 1 380px"><h2>내 상품도 이 목록에 올려 보세요</h2><p>상품 링크와 키워드만 보내 주시면 현재 순위부터 확인해 드립니다.</p></div>
     <div class="btns"><a class="btn" href="https://pf.kakao.com/_PxhmeX/chat" target="_blank" rel="noopener">카톡 상담하기</a><a class="btn btn-line" href="/" target="_top">접수하러 가기 →</a></div>
   </div>
 </section>
-<!-- 카드 사이 배너 — data-after = 카드 몇 개 뒤(6의 배수라야 3·2·1열 모두 줄이 맞음) -->
+<!-- 카드 사이 배너(나오는 순서대로) — 위치는 BLOCKS -->
 <div id="banners" hidden>
-  <aside class="event" data-after="6" aria-labelledby="ev-h">
+  <aside class="event" aria-labelledby="ev-h">
     <div class="tx">
       <p class="tag">바구니 첫 접수 이벤트</p>
       <h2 id="ev-h">첫 접수라면<br><em>유입을 2배로</em> 드립니다</h2>
@@ -135,7 +124,7 @@ try { if (localStorage.getItem('shop_login_theme') === 'dark') document.document
       <p class="sm">카톡으로 “첫 접수 이벤트”라고 남겨 주세요.<br>1개(7일) 기준 · 바구니 첫 접수 고객 대상</p>
     </div>
   </aside>
-  <aside class="event ev-navy" data-after="18" aria-labelledby="ev-h2">
+  <aside class="event ev-navy" aria-labelledby="ev-h2">
     <div class="tx">
       <p class="tag">무료 순위 진단</p>
       <h2 id="ev-h2">내 상품은 지금<br><em>몇 위에 있을까요?</em></h2>
@@ -147,16 +136,16 @@ try { if (localStorage.getItem('shop_login_theme') === 'dark') document.document
       <p class="sm">카톡으로 상품 링크와 키워드를 남겨 주세요.</p>
     </div>
   </aside>
-  <aside class="event ev-violet" data-after="30" aria-labelledby="ev-h3">
+  <aside class="event ev-violet" aria-labelledby="ev-h3">
     <div class="tx">
       <p class="tag">네이버 쇼핑 순위 작업 바구니</p>
-      <h2 id="ev-h3">안 보이는 상품은<br><em>없는 상품</em>과 같습니다</h2>
-      <p class="bd">상품이 아무리 좋아도 보이지 않으면 팔리지 않습니다.<br>고민하는 사이, 경쟁 상품이 먼저 올라갑니다.</p>
+      <h2 id="ev-h3">단일도 원부도, 리워드도 유입도<br><em>모두 가능합니다</em></h2>
+      <p class="bd">상품에 어떤 방식이 맞는지부터 안내해 드립니다.</p>
     </div>
     <div class="offer">
-      <p class="x2">단일 · 원부(가격비교)<b>모두 가능</b>리워드 · 유입 모두 가능</p>
+      <p class="x2">상품 유형<b>단일 · 원부</b>가격비교 상품도 가능</p>
+      <p class="x2">진행 방식<b>리워드 · 유입</b>둘 다 가능</p>
       <a class="btn" href="https://pf.kakao.com/_PxhmeX/chat" target="_blank" rel="noopener">카톡 상담하기</a>
-      <p class="sm">어떤 방식이 맞는지부터 안내해 드립니다.</p>
     </div>
   </aside>
 </div>
@@ -195,10 +184,6 @@ function card(it) {
   const days = it.days || [], n = days.length, from = days[0][1], to = days[n - 1][1];
   const c = el('article', 'card');
   c.append(el('div', 'kw', it.kw));
-  const big = el('div', 'big');
-  if (it.top) big.append(el('span', 'to', '5위 안 유지'));
-  else big.append(el('span', 'from', from + '위'), el('span', 'arr', '→'), el('span', 'to', to + '위'));
-  c.append(big);
   const row = el('div', 'days');
   days.forEach(([d, r], i) => {
     const [t, k] = chg(i ? days[i - 1][1] : null, r), b = el('div', 'day');
@@ -207,10 +192,29 @@ function card(it) {
   });
   c.append(row);
   const last = el('div', 'last');
-  last.append(el('div', 'd', days[n - 1][0] + ' 순위'), el('div', 'r', to + '위'), el('div', 'chg ' + (to > from ? 'dn' : 'u'), it.top ? '' : to < from ? '▲' + (from - to) : to > from ? '▼' + (to - from) : '유지'));
+  last.append(el('div', 'd', days[n - 1][0] + ' 순위'), el('div', 'r', to + '위'), el('div', 'chg ' + (to > from ? 'dn' : 'u'), to < from ? '▲' + (from - to) : to > from ? '▼' + (to - from) : '-'));
   c.append(last);
   return c;
 }
+
+// 카드 2줄 → 배너 → 3줄 → 배너 → 4줄 → 배너에서 끝(한 줄 5개 기준 10·15·20개, 좁은 화면은 줄이 꽉 차게 개수만 맞춤)
+const BLOCKS = [10, 15, 20], banners = [...document.querySelectorAll('#banners > aside')];
+let cards = [], cols = 0;
+function place() {
+  const grid = document.getElementById('grid');
+  if (!cards.length || !grid.offsetWidth) return;
+  const c = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+  if (c === cols) return;
+  cols = c;
+  const out = [];
+  let at = 0;
+  BLOCKS.forEach((n, i) => {
+    const part = cards.slice(at, at += Math.round(n / c) * c);
+    if (part.length) out.push(...part, banners[i]);
+  });
+  grid.replaceChildren(...out);
+}
+new ResizeObserver(place).observe(document.getElementById('grid'));
 
 function render(ref) {
   const grid = document.getElementById('grid'), items = ((ref && ref.items) || []).filter(it => it.days && it.days.length);
@@ -218,10 +222,9 @@ function render(ref) {
     const d = new Date(ref.at * 1000 + 9 * 3600e3);
     document.getElementById('at').textContent = (d.getUTCMonth() + 1) + '/' + d.getUTCDate() + ' ' + String(d.getUTCHours()).padStart(2, '0') + ':' + String(d.getUTCMinutes()).padStart(2, '0');
   }
-  const cards = items.map(card);
-  const n = cards.length;
-  for (const b of [...document.querySelectorAll('#banners > [data-after]')].reverse()) if (n >= +b.dataset.after) cards.splice(+b.dataset.after, 0, b);   // 뒤에서부터 넣어야 자리가 안 밀림
-  grid.replaceChildren(...(cards.length ? cards : [el('p', 'msg', '공개된 기록이 아직 없습니다.')]));
+  cards = items.map(card);
+  cols = 0;
+  if (cards.length) place(); else grid.replaceChildren(el('p', 'msg', '공개된 기록이 아직 없습니다.'));
 }
 </script>
 <script type="module">
