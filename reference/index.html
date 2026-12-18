@@ -40,8 +40,6 @@ try { if (localStorage.getItem('shop_login_theme') === 'dark') document.document
   h1 { margin:0 0 20px; font-size:clamp(34px,5vw,60px); line-height:1.15; font-weight:800; letter-spacing:-.01em; }
   h1 span { color:var(--green); }
   .lead { margin:0; max-width:60ch; font-size:17px; line-height:1.8; color:var(--mute); }
-  .stats { display:flex; flex-wrap:wrap; gap:12px 28px; margin-top:28px; font-size:14px; color:var(--mute); }
-  .stats strong { color:var(--ink); }
   .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, max(300px, calc((100% - 72px) / 5))), 1fr)); gap:18px; }   /* 한 줄 최대 5개 */
   .card { background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:20px 22px 18px; display:flex; flex-direction:column; gap:12px; }
   .card:hover { border-color:var(--green); }
@@ -54,19 +52,31 @@ try { if (localStorage.getItem('shop_login_theme') === 'dark') document.document
   .last .d { font-size:13px; font-weight:700; color:var(--mute); margin-right:auto; }
   .last .r { font-family:ui-monospace,Consolas,monospace; font-size:30px; font-weight:800; color:var(--green); }
   .last .chg { font-size:14px; font-weight:800; }
-  .event { grid-column:1 / -1; display:flex; flex-wrap:wrap; align-items:center; gap:24px 48px; margin:10px 0; padding:clamp(28px,4vw,48px); border-radius:22px; background:#0f3d2b; color:#fff; }
-  .event .tx { flex:1 1 400px; } .event p { margin:0; }
-  :where(.event) .tag { font-size:13px; font-weight:800; letter-spacing:.06em; color:#22d98a; }
-  .event h2 { margin:10px 0 14px; font-size:clamp(26px,3.4vw,40px); font-weight:800; line-height:1.3; } :where(.event) h2 em { font-style:normal; color:#22d98a; }
-  :where(.event) .bd { font-size:16px; line-height:1.75; color:#d5e5dc; }
-  .event .offer { flex:0 1 360px; display:flex; flex-direction:column; gap:14px; text-align:center; }
-  :where(.event) .x2 { padding:20px 16px; border:1px solid rgba(34,217,138,.5); border-radius:16px; font-size:17px; font-weight:700; color:#d5e5dc; }
-  :where(.event) .x2 b { display:block; margin-top:4px; font-size:clamp(28px,3vw,36px); font-weight:800; color:#22d98a; }
-  .event .btn { justify-content:center; min-height:52px; font-size:16px; } :where(.event) .sm { font-size:13px; line-height:1.6; color:#a9c4b6; }
-  .ev-navy { background:#12305c; } .ev-navy .tag, .ev-navy h2 em, .ev-navy .x2 b { color:#8cc4ff; } .ev-navy .x2 { border-color:rgba(140,196,255,.5); }
-  .ev-violet { background:#35246b; } .ev-violet .tag, .ev-violet h2 em, .ev-violet .x2 b { color:#c9b8ff; } .ev-violet .x2 { border-color:rgba(201,184,255,.5); }
-  .ev-navy .bd, .ev-violet .bd, .ev-navy .x2, .ev-violet .x2 { color:#dfe4f2; } .ev-navy .sm, .ev-violet .sm { color:#b9c0d6; }
-  .note { margin:18px 0 0; font-size:13px; line-height:1.7; color:var(--mute-2); }
+  /* 카드 사이 배너 — 왼쪽 글·버튼, 오른쪽은 내용을 보여 주는 그림 */
+  .bn { grid-column:1 / -1; display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); align-items:center; gap:32px clamp(32px,5vw,88px); margin:14px 0; padding:clamp(28px,3.4vw,52px); border-radius:18px; background:var(--b-bg); color:var(--b-ink); }
+  .bn h2 { margin:0; max-width:17em; font-size:clamp(25px,2.5vw,38px); font-weight:800; line-height:1.32; letter-spacing:-.02em; text-wrap:balance; }
+  .bn-tx p { margin:14px 0 0; max-width:34em; font-size:16px; line-height:1.7; color:var(--b-sub); }
+  .bn .btn { margin-top:26px; min-height:52px; padding:0 26px; font-size:16px; background:var(--b-btn); color:var(--b-btn-ink); }
+  .bn .btn:hover { background:var(--b-btn); box-shadow:0 0 0 4px var(--b-ring); }
+  .bn .btn:focus-visible { outline:3px solid var(--b-ink); outline-offset:3px; }
+  .bn-x2 { --b-bg:#22d98a; --b-ink:#06281a; --b-sub:#0b4029; --b-btn:#06281a; --b-btn-ink:#fff; --b-ring:rgba(6,40,26,.22); }
+  .bn-find { --b-bg:#12261c; --b-ink:#f3f8f5; --b-sub:#b4c7bc; --b-btn:#22d98a; --b-btn-ink:#06281a; --b-ring:rgba(34,217,138,.3); }
+  .bn-type { --b-bg:#dedcff; --b-ink:#211b5c; --b-sub:#463f86; --b-btn:#4338ca; --b-btn-ink:#fff; --b-ring:rgba(67,56,202,.25); }
+  /* 바구니 1개 = 100유입 */
+  .bk { display:grid; gap:22px; } .bk dt { margin-bottom:10px; display:flex; gap:10px; align-items:baseline; font-size:15px; font-weight:700; } .bk dt b { font-size:clamp(20px,2vw,28px); font-weight:800; }
+  .bk dl, .bk dd { margin:0; } .bk dd { display:grid; grid-template-columns:repeat(14, 1fr); gap:4px; } .bk svg { width:100%; height:auto; display:block; }
+  .bk .was svg { opacity:.5; }
+  /* 검색 결과에서 내 상품만 순위가 비어 있음 */
+  .sr { border-radius:14px; background:#fff; color:#14201a; padding:16px; }
+  .sr-q { display:flex; align-items:center; gap:10px; padding:11px 14px; border:2px solid #22d98a; border-radius:10px; font-size:15px; font-weight:700; } .sr-q svg { margin-left:auto; flex:none; }
+  .sr ul { list-style:none; margin:12px 0 0; padding:0; display:grid; gap:6px; } .sr li { display:grid; grid-template-columns:3.4em 34px 1fr; align-items:center; gap:12px; padding:8px 12px; border-radius:10px; font-size:15px; font-weight:700; color:#8b968f; }
+  .sr li i { height:34px; border-radius:7px; background:#e6ebe8; } .sr li u { height:10px; width:62%; border-radius:5px; background:#e6ebe8; }
+  .sr li.me { background:#d9f8e9; color:#0b5a3b; padding-top:12px; padding-bottom:12px; font-weight:800; } .sr li.me i { background:#22d98a; }
+  /* 상품 유형 × 진행 방식 */
+  .tp { width:100%; border-collapse:separate; border-spacing:8px; table-layout:fixed; text-align:center; } .tp th { font-size:clamp(15px,1.4vw,19px); font-weight:800; padding:6px 4px; } .tp tbody th, .tp th[rowspan] { text-align:left; } .tp th[rowspan] { vertical-align:bottom; } .tp th span { display:block; font-size:13px; font-weight:600; color:var(--b-sub); }
+  .tp td { padding:clamp(16px,1.8vw,26px) 4px; border-radius:12px; background:#fff; color:#4338ca; font-size:17px; font-weight:800; }
+  @media (max-width:860px) { .bn { grid-template-columns:minmax(0, 1fr); } .bn .btn { width:100%; justify-content:center; } .bk dd { gap:2px; } }
+  .up-at { margin:0 0 14px; text-align:right; font-size:14px; color:var(--mute); } .up-at strong { color:var(--ink); }
   .gate { padding-top:96px; padding-bottom:140px; } .gate h1 { font-size:clamp(28px,4vw,44px); } .gate .btn { margin-top:28px; }
   [hidden] { display:none !important; }
   .msg { padding:40px 0; color:var(--mute); font-size:15px; }
@@ -96,12 +106,11 @@ try { if (localStorage.getItem('shop_login_theme') === 'dark') document.document
 <div class="wrap hero">
   <h1>캡처는 꾸밀 수 있습니다.<br><span>그래서 순위를 그대로 열어 둡니다.</span></h1>
   <p class="lead">네이버 쇼핑 캠페인의 순위 기록을 측정값 그대로 공개합니다.<br>광고주 보호를 위해 키워드는 첫 글자만 보여 드립니다.</p>
-  <div class="stats"><span>마지막 갱신 <strong id="at">-</strong></span></div>
 </div>
 
 <section class="wrap">
+  <p class="up-at">마지막 갱신 <strong id="at">-</strong></p>
   <div class="grid" id="grid" aria-live="polite"><p class="msg">순위 기록을 불러오는 중입니다…</p></div>
-  <p class="note">※ 네이버 쇼핑 순위는 보는 사람·기기에 따라 다르게 보일 수 있습니다. 순위를 재지 못한 날은 건너뜁니다.</p>
 </section>
 
 <section class="wrap" style="padding-bottom:80px">
@@ -111,42 +120,40 @@ try { if (localStorage.getItem('shop_login_theme') === 'dark') document.document
   </div>
 </section>
 <!-- 카드 사이 배너(나오는 순서대로) — 위치는 BLOCKS -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="bk" viewBox="0 0 24 22"><path d="M5.6 9 9 2.6M18.4 9 15 2.6" fill="none" stroke="#06281a" stroke-width="2.4" stroke-linecap="round"/><path d="M1.8 8.4h20.4l-2 10.2a2.2 2.2 0 0 1-2.2 1.8H6a2.2 2.2 0 0 1-2.2-1.8z" fill="#06281a"/></symbol></svg>
 <div id="banners" hidden>
-  <aside class="event" aria-labelledby="ev-h">
-    <div class="tx">
-      <p class="tag">바구니 첫 접수 이벤트</p>
-      <h2 id="ev-h">첫 접수라면<br><em>유입을 2배로</em> 드립니다</h2>
-      <p class="bd">오르다 멈춘 상품도, 이제 막 등록한 신상품도 좋습니다.<br>남의 순위만 보지 말고, 내 상품으로 직접 확인해 보세요.</p>
+  <aside class="bn bn-x2" aria-labelledby="bn1">
+    <div class="bn-tx">
+      <h2 id="bn1">첫 접수는 같은 금액에 유입을 2배로 넣어 드립니다</h2>
+      <p>바구니를 처음 접수하는 분이면 7일 1개에 적용됩니다. 카톡에 “첫 접수 이벤트”라고 남겨 주세요.</p>
+      <a class="btn" href="https://pf.kakao.com/_PxhmeX/chat" target="_blank" rel="noopener">첫 접수 이벤트 신청하기</a>
     </div>
-    <div class="offer">
-      <p class="x2">700유입 →<b>1,400유입</b>금액은 그대로</p>
-      <a class="btn" href="https://pf.kakao.com/_PxhmeX/chat" target="_blank" rel="noopener">이벤트 신청하기</a>
-      <p class="sm">카톡으로 “첫 접수 이벤트”라고 남겨 주세요.<br>1개(7일) 기준 · 바구니 첫 접수 고객 대상</p>
-    </div>
+    <dl class="bk">
+      <div class="was"><dt>원래 <b>700유입</b></dt><dd><svg viewBox="0 0 24 22" aria-hidden="true"><use href="#bk"/></svg><svg viewBox="0 0 24 22" aria-hidden="true"><use href="#bk"/></svg><svg viewBox="0 0 24 22" aria-hidden="true"><use href="#bk"/></svg><svg viewBox="0 0 24 22" aria-hidden="true"><use href="#bk"/></svg><svg viewBox="0 0 24 22" aria-hidden="true"><use href="#bk"/></svg><svg viewBox="0 0 24 22" aria-hidden="true"><use href="#bk"/></svg><svg viewBox="0 0 24 22" aria-hidden="true"><use href="#bk"/></svg></dd></div>
+      <div><dt>첫 접수 <b>1,400유입</b></dt><dd><svg viewBox="0 0 24 22" aria-hidden="true"><use href="#bk"/></svg><svg viewBox="0 0 24 22" aria-hidden="true"><use href="#bk"/></svg><svg viewBox="0 0 24 22" aria-hidden="true"><use href="#bk"/></svg><svg viewBox="0 0 24 22" aria-hidden="true"><use href="#bk"/></svg><svg viewBox="0 0 24 22" aria-hidden="true"><use href="#bk"/></svg><svg viewBox="0 0 24 22" aria-hidden="true"><use href="#bk"/></svg><svg viewBox="0 0 24 22" aria-hidden="true"><use href="#bk"/></svg><svg viewBox="0 0 24 22" aria-hidden="true"><use href="#bk"/></svg><svg viewBox="0 0 24 22" aria-hidden="true"><use href="#bk"/></svg><svg viewBox="0 0 24 22" aria-hidden="true"><use href="#bk"/></svg><svg viewBox="0 0 24 22" aria-hidden="true"><use href="#bk"/></svg><svg viewBox="0 0 24 22" aria-hidden="true"><use href="#bk"/></svg><svg viewBox="0 0 24 22" aria-hidden="true"><use href="#bk"/></svg><svg viewBox="0 0 24 22" aria-hidden="true"><use href="#bk"/></svg></dd></div>
+    </dl>
   </aside>
-  <aside class="event ev-navy" aria-labelledby="ev-h2">
-    <div class="tx">
-      <p class="tag">무료 순위 진단</p>
-      <h2 id="ev-h2">내 상품은 지금<br><em>몇 위에 있을까요?</em></h2>
-      <p class="bd">시작하기 전에 현재 위치부터 확인해 보세요.<br>상품 링크와 키워드만 보내 주시면 됩니다.</p>
-    </div>
-    <div class="offer">
-      <p class="x2">상품 링크 + 키워드<b>무료 진단</b>현재 순위 · 검색량 확인</p>
+  <aside class="bn bn-find" aria-labelledby="bn2">
+    <div class="bn-tx">
+      <h2 id="bn2">내 상품이 지금 몇 위인지 무료로 확인해 드립니다</h2>
+      <p>상품 링크와 키워드를 카톡으로 보내 주시면 현재 순위와 검색량을 알려 드립니다.</p>
       <a class="btn" href="https://pf.kakao.com/_PxhmeX/chat" target="_blank" rel="noopener">무료 진단 받기</a>
-      <p class="sm">카톡으로 상품 링크와 키워드를 남겨 주세요.</p>
+    </div>
+    <div class="sr" aria-hidden="true">
+      <div class="sr-q">내 키워드<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0b7a50" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></div>
+      <ul><li>1위<i></i><u></u></li><li>2위<i></i><u style="width:48%"></u></li><li class="me">몇 위?<i></i>내 상품</li></ul>
     </div>
   </aside>
-  <aside class="event ev-violet" aria-labelledby="ev-h3">
-    <div class="tx">
-      <p class="tag">네이버 쇼핑 순위 작업 바구니</p>
-      <h2 id="ev-h3">단일도 원부도, 리워드도 유입도<br><em>모두 가능합니다</em></h2>
-      <p class="bd">상품에 어떤 방식이 맞는지부터 안내해 드립니다.</p>
+  <aside class="bn bn-type" aria-labelledby="bn3">
+    <div class="bn-tx">
+      <h2 id="bn3">단일도 원부도,<br>리워드도 유입도 가능합니다</h2>
+      <p>어떤 방식이 맞는지 모르셔도 됩니다. 상품을 보고 안내해 드립니다.</p>
+      <a class="btn" href="https://pf.kakao.com/_PxhmeX/chat" target="_blank" rel="noopener">카톡으로 상담하기</a>
     </div>
-    <div class="offer">
-      <p class="x2">상품 유형<b>단일 · 원부</b>가격비교 상품도 가능</p>
-      <p class="x2">진행 방식<b>리워드 · 유입</b>둘 다 가능</p>
-      <a class="btn" href="https://pf.kakao.com/_PxhmeX/chat" target="_blank" rel="noopener">카톡 상담하기</a>
-    </div>
+    <table class="tp">
+      <thead><tr><th rowspan="2" scope="col"><span>상품 유형</span></th><th colspan="2" scope="colgroup"><span>진행 방식</span></th></tr><tr><th scope="col">리워드</th><th scope="col">유입</th></tr></thead>
+      <tbody><tr><th scope="row">단일</th><td>가능</td><td>가능</td></tr><tr><th scope="row">원부<span>가격비교 상품</span></th><td>가능</td><td>가능</td></tr></tbody>
+    </table>
   </aside>
 </div>
 </main>
