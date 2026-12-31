@@ -812,7 +812,7 @@ async function busy(btn, fn) {
   try { await fn(); } catch (e) { alert(e.message); } finally { btn.disabled = false; }
 }
 
-let ME = null, USER = {}, ISSUES = [], SLOTS = [], filter = '', editing = [], unsubs = [];
+let ME = null, USER = { loading: true }, ISSUES = [], SLOTS = [], filter = '', editing = [], unsubs = [];
 // 총판 전용: 광고주 목록과 광고주별 발급·슬롯
 let SUBS = [], SUB_ISSUES = {}, SUB_SLOTS = {}, DIST_BILLS = {}, distUnsub = null, subEditId = null;
 
@@ -843,6 +843,7 @@ onAuthStateChanged(auth, user => {
   document.documentElement.classList.remove('boot');
   if (!impTab) try { ME ? localStorage.setItem('shop_signed_in', '1') : localStorage.removeItem('shop_signed_in'); } catch (e) {}
   $('login').classList.toggle('hide', !!ME);
+  USER = { loading: true }; ISSUES = []; SLOTS = [];   // 같은 브라우저에서 계정을 바꿔도 앞 계정 단가·내역이 안 남게
   if (!ME) { if (user) signOut(auth); return; }
   const fail = e => { console.error(e); alert('데이터를 불러오지 못했습니다. 다시 로그인해 주세요.'); signOut(auth); };
   unsubs.push(onValue(ref(db, `shop/users/${ME}`), s => {
@@ -1070,6 +1071,7 @@ $('or-file').onchange = async e => {
   orSync();
 };
 function openOrder(sub) {
+  if (USER.loading) return alert('계정 정보를 불러오는 중입니다. 잠시 후 다시 눌러 주세요.');
   if (!(USER.price > 0)) return alert('단가가 정해지지 않았습니다. 관리자에게 문의해 주세요.');
   if (closedNow()) return alert(closedMsg());
   orderSub = sub;
